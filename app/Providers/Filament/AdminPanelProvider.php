@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Dashboard;
 use App\Http\Middleware\SetLocale;
 use Filament\Enums\ThemeMode;
@@ -32,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->brandName(fn (): string => __('Dairy Farm'))
             ->brandLogo(fn () => view('filament.hooks.brand-logo'))
             ->brandLogoHeight('2.125rem')
@@ -65,7 +66,7 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=14">'),
+                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=15">'),
             )
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_FOOTER,

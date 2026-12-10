@@ -104,6 +104,21 @@ class AdminPanelTest extends TestCase
         $this->get('/admin/locale/en')->assertRedirect();
     }
 
+    public function test_guest_login_page_shows_split_farm_layout_and_supports_locale_switch(): void
+    {
+        $response = $this->get('/admin/login')->assertOk();
+        $response->assertSee('h-auth-split-root');
+        $response->assertSee('login-farm-hero.jpg');
+        $response->assertSee('dairyfarm-logo.png');
+        $response->assertSee('Complete Cow, Goat, Duck &amp; Poultry Accounting', false);
+
+        $this->from('/admin/login')->get('/admin/locale/bn')->assertRedirect('/admin/login');
+        $bnResponse = $this->get('/admin/login')->assertOk();
+        $bnResponse->assertSee('গরু, ছাগল, হাঁস ও মুরগির খামারের সম্পূর্ণ হিসাব');
+
+        $this->from('/admin/login')->get('/admin/locale/en')->assertRedirect('/admin/login');
+    }
+
     public function test_master_data_is_seeded(): void
     {
         $this->assertDatabaseHas('animal_types', ['name' => 'Cow', 'tracking_mode' => 'individual']);
