@@ -110,11 +110,12 @@ class AdminPanelTest extends TestCase
         $response->assertSee('h-auth-split-root');
         $response->assertSee('login-farm-hero.jpg');
         $response->assertSee('dairyfarm-logo.png');
-        $response->assertSee('Complete Cow, Goat, Duck &amp; Poultry Accounting', false);
+        $response->assertSee('Farm Operations Portal');
+        $response->assertDontSee('Complete Cow, Goat, Duck');
 
         $this->from('/admin/login')->get('/admin/locale/bn')->assertRedirect('/admin/login');
         $bnResponse = $this->get('/admin/login')->assertOk();
-        $bnResponse->assertSee('গরু, ছাগল, হাঁস ও মুরগির খামারের সম্পূর্ণ হিসাব');
+        $bnResponse->assertSee('খামার পরিচালনা পোর্টাল');
 
         $this->from('/admin/login')->get('/admin/locale/en')->assertRedirect('/admin/login');
     }

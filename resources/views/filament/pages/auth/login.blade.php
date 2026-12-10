@@ -11,40 +11,11 @@
 
     <div class="h-auth-grid">
         <section class="h-auth-visual" aria-label="{{ $farm->farm_name }}">
-            <div class="h-auth-visual-frame">
-                <img
-                    src="{{ asset('images/login-farm-hero.jpg') }}"
-                    alt="{{ $farm->farm_name }}"
-                    class="h-auth-hero-img"
-                />
-                <div class="h-auth-hero-overlay"></div>
-
-                <div class="h-auth-hero-content">
-                    <div class="h-auth-hero-top">
-                        <div class="h-auth-farm-badge">
-                            <span class="h-org-dot"></span>
-                            <span>{{ $farm->farm_name }}</span>
-                        </div>
-                    </div>
-
-                    <div class="h-auth-hero-bottom">
-                        <span class="h-auth-kicker">{{ __('Dairy & Livestock Management') }}</span>
-                        <h2 class="h-auth-hero-title">
-                            {{ __('Complete Cow, Goat, Duck & Poultry Accounting') }}
-                        </h2>
-                        <p class="h-auth-hero-desc">
-                            {{ __('Track every animal and flock from purchase and birth through feed, medicine, milk, eggs and profit & loss.') }}
-                        </p>
-                        <div class="h-auth-species-row">
-                            <span class="h-auth-species-pill">{{ __('Cow') }}</span>
-                            <span class="h-auth-species-pill">{{ __('Goat') }}</span>
-                            <span class="h-auth-species-pill">{{ __('Duck') }}</span>
-                            <span class="h-auth-species-pill">{{ __('Chicken') }}</span>
-                            <span class="h-auth-species-pill">{{ __('Milk & Eggs') }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <img
+                src="{{ asset('images/login-farm-hero.jpg') }}"
+                alt="{{ $farm->farm_name }}"
+                class="h-auth-hero-img"
+            />
         </section>
 
         <section class="h-auth-form-pane">
