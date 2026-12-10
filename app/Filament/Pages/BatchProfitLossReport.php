@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Models\AnimalType;
+use App\Models\Batch;
+use App\Services\ReportService;
+use App\Support\RoleAccess;
+use BackedEnum;
+use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Collection;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use UnitEnum;
+
+class BatchProfitLossReport extends Page
+{
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPresentationChartLine;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Reports';
+
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $navigationLabel = 'Poultry Batch P&L';
+
+    protected static ?string $title = 'Poultry & Duck Batch P&L (মুরগি/হাঁস লাভ-ক্ষতি)';
+
+    protected string $view = 'filament.pages.batch-profit-loss-report';
+
+    public ?int $animalTypeId = null;
+
+    public ?string $status = null;
+
+    public static function canAccess(): bool
+    {
+        return RoleAccess::allows(RoleAccess::REPORTS);
+    }
+
+    public function getRows(): Collection
+    {
+        return app(ReportService::class)->batchProfitLoss($this->animalTypeId, $this->status);
+    }
+
+    public function getBatchTypes(): Collection
+    {
+        return AnimalType::where('tracking_mode', AnimalType::TRACKING_BATCH)->pluck('name', 'id');
+    }
+
+    public function getStatuses(): array
+    {
+        return Batch::statuses();
+    }
+
+    public function exportCsv(): StreamedResponse
+    {
+        $rows = $this->getRows();
+
+        return response()->streamDownload(function () use ($rows): void {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Batch No', 'Name', 'Type', 'Status', 'Initial', 'Alive', 'Mortality %', 'FCR', 'Total Cost', 'Good Eggs', 'Egg Income', 'Sales Income', 'Net Profit']);
+            foreach ($rows as $r) {
+                fputcsv($out, [
+                    $r['batch_no'], $r['name'], $r['type'], $r['status'],
+                    $r['initial_qty'], $r['current_qty'], $r['mortality_rate'], $r['fcr'] ?? '-',
+                    $r['total_cost'], $r['eggs'], $r['egg_income'], $r['sale_income'], $r['net_profit'],
+                ]);
+            }
+            fclose($out);
+        }, 'batch-profit-loss.csv');
+    }
+}

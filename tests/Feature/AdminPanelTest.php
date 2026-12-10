@@ -1,0 +1,98 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Breed;
+use App\Models\Customer;
+use App\Models\Shed;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AdminPanelTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    private function admin(): User
+    {
+        return User::where('email', 'admin@dairyfarm.test')->firstOrFail();
+    }
+
+    public function test_guest_is_redirected_to_login(): void
+    {
+        $this->get('/admin')->assertRedirect('/admin/login');
+    }
+
+    public function test_admin_can_open_every_page(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->get('/admin')->assertOk();
+
+        $resourceSlugs = [
+            'animal-types', 'breeds', 'sheds', 'units', 'expense-categories',
+            'suppliers', 'customers', 'accounts', 'users',
+            'animals', 'batches', 'animal-purchases',
+            'items', 'purchases', 'feed-formulas', 'feed-mix-logs', 'feed-consumptions', 'stock-movements', 'cost-entries',
+            'vaccines', 'vaccinations', 'treatments', 'deaths',
+            'heat-records', 'breeding-records', 'pregnancy-checks', 'births',
+            'milk-records', 'milk-usages', 'egg-records',
+            'sales', 'payments', 'expenses', 'transactions',
+            'employees', 'attendances', 'salary-payments',
+        ];
+
+        foreach ($resourceSlugs as $slug) {
+            $this->get("/admin/{$slug}")->assertOk();
+        }
+
+        $customPages = [
+            'quick-milk-entry',
+            'animal-profit-loss-report',
+            'batch-profit-loss-report',
+            'financial-summary-report',
+            'farm-settings-page',
+        ];
+
+        foreach ($customPages as $page) {
+            $this->get("/admin/{$page}")->assertOk();
+        }
+
+        $this->get('/admin/breeds/'.Breed::first()->id.'/edit')->assertOk();
+        $this->get('/admin/sheds/'.Shed::first()->id.'/edit')->assertOk();
+    }
+
+    public function test_worker_role_restrictions_work(): void
+    {
+        $worker = User::factory()->create(['is_active' => true]);
+        $worker->assignRole('worker');
+
+        $this->actingAs($worker)->get('/admin/users')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/sales')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/financial-summary-report')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/farm-settings-page')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/animals')->assertOk();
+        $this->actingAs($worker)->get('/admin/quick-milk-entry')->assertOk();
+    }
+
+    public function test_inactive_user_cannot_access_panel(): void
+    {
+        $user = User::factory()->create(['is_active' => false]);
+
+        $this->actingAs($user)->get('/admin')->assertForbidden();
+    }
+
+    public function test_master_data_is_seeded(): void
+    {
+        $this->assertDatabaseHas('animal_types', ['name' => 'Cow', 'tracking_mode' => 'individual']);
+        $this->assertDatabaseHas('animal_types', ['name' => 'Chicken', 'tracking_mode' => 'batch']);
+        $this->assertSame(0, Customer::count());
+        $this->assertTrue($this->admin()->hasRole('admin'));
+    }
+}
