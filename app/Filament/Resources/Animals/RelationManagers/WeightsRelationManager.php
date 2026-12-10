@@ -12,19 +12,23 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class WeightsRelationManager extends RelationManager
 {
     protected static string $relationship = 'weights';
 
-    protected static ?string $title = 'Weight History (ওজন)';
+    public static function getTitle(Model $ownerRecord, string $pageClass): string
+    {
+        return __('Weight History');
+    }
 
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-            DatePicker::make('date')->default(now())->required(),
-            TextInput::make('weight_kg')->label('Weight (kg)')->numeric()->suffix('kg')->required(),
-            Textarea::make('notes')->columnSpanFull(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            TextInput::make('weight_kg')->label(__('Weight (kg)'))->numeric()->suffix('kg')->required(),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -32,9 +36,9 @@ class WeightsRelationManager extends RelationManager
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('weight_kg')->label('Weight (kg)')->suffix(' kg')->sortable(),
-                TextColumn::make('notes')->limit(40),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('weight_kg')->label(__('Weight (kg)'))->suffix(' kg')->alignEnd()->sortable(),
+                TextColumn::make('notes')->label(__('Notes'))->limit(40),
             ])
             ->headerActions([CreateAction::make()])
             ->recordActions([EditAction::make(), DeleteAction::make()]);

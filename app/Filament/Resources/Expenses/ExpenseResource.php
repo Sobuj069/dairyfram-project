@@ -20,6 +20,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -31,11 +32,27 @@ class ExpenseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedReceiptRefund;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Sales & Finance';
-
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Expenses (খরচ)';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Sales & Finance');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Expenses');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Expense');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Expenses');
+    }
 
     public static function canViewAny(): bool
     {
@@ -45,19 +62,19 @@ class ExpenseResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Select::make('expense_category_id')->label('Category')->relationship('category', 'name')->preload()->required(),
-            DatePicker::make('date')->default(now())->required(),
-            TextInput::make('title')->required()->maxLength(255),
-            TextInput::make('amount')->numeric()->prefix('৳')->minValue(0.01)->required(),
-            Select::make('account_id')->label('Paid From')->relationship('account', 'name')->preload()->required(),
+            Select::make('expense_category_id')->label(__('Category'))->relationship('category', 'name')->preload()->required(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            TextInput::make('title')->label(__('Title'))->required()->maxLength(255),
+            TextInput::make('amount')->label(__('Amount'))->numeric()->prefix('৳')->minValue(0.01)->required(),
+            Select::make('account_id')->label(__('Paid From Account'))->relationship('account', 'name')->preload()->required(),
             Select::make('allocation_type')
-                ->label('Cost Allocation')
+                ->label(__('Cost Allocation'))
                 ->options(Expense::allocationTypes())
                 ->default('farm_overhead')
                 ->live()
                 ->required(),
             Select::make('allocation_id')
-                ->label('Allocation Target')
+                ->label(__('Allocation Target'))
                 ->options(function (Get $get): array {
                     return match ($get('allocation_type')) {
                         'shed' => Shed::pluck('name', 'id')->all(),
@@ -70,7 +87,7 @@ class ExpenseResource extends Resource
                 ->searchable()
                 ->visible(fn (Get $get): bool => $get('allocation_type') !== 'farm_overhead')
                 ->required(fn (Get $get): bool => $get('allocation_type') !== 'farm_overhead'),
-            Textarea::make('notes')->columnSpanFull(),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -78,17 +95,19 @@ class ExpenseResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('category.name')->label('Category')->badge(),
-                TextColumn::make('title')->searchable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('category.name')->label(__('Category'))->badge()->color('info'),
+                TextColumn::make('title')->label(__('Title'))->searchable(),
                 TextColumn::make('allocation_type')
-                    ->label('Allocation')
+                    ->label(__('Allocation'))
+                    ->badge()
+                    ->color('warning')
                     ->formatStateUsing(fn (string $state): string => Expense::allocationTypes()[$state] ?? $state),
-                TextColumn::make('account.name')->label('Account'),
-                TextColumn::make('amount')->money('BDT')->sortable(),
+                TextColumn::make('account.name')->label(__('Account'))->badge()->color('gray'),
+                TextColumn::make('amount')->label(__('Amount'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT'))->sortable(),
             ])
             ->filters([
-                SelectFilter::make('expense_category_id')->relationship('category', 'name'),
+                SelectFilter::make('expense_category_id')->label(__('Category'))->relationship('category', 'name'),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

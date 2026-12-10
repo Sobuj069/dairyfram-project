@@ -32,12 +32,12 @@ class SaleItem extends Model
     public static function itemTypes(): array
     {
         return [
-            'milk' => 'Milk (দুধ)',
-            'egg' => 'Egg (ডিম)',
-            'animal' => 'Animal (গরু/ছাগল)',
-            'batch' => 'Poultry Batch (মুরগি/হাঁস)',
-            'manure' => 'Manure / Compost (গোবর/সার)',
-            'other' => 'Other (অন্যান্য)',
+            'milk' => __('Milk'),
+            'egg' => __('Egg'),
+            'animal' => __('Animal'),
+            'batch' => __('Poultry Batch'),
+            'manure' => __('Manure / Compost'),
+            'other' => __('Other'),
         ];
     }
 

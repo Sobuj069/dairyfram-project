@@ -16,46 +16,23 @@ class CustomersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('phone')
-                    ->searchable(),
-                TextColumn::make('email')
-                    ->label('Email address')
-                    ->searchable(),
+                TextColumn::make('name')->label(__('Name'))->searchable()->sortable(),
+                TextColumn::make('phone')->label(__('Phone'))->searchable()->placeholder('-'),
                 TextColumn::make('type')
+                    ->label(__('Type'))
                     ->badge()
+                    ->color('info')
                     ->formatStateUsing(fn (string $state): string => Customer::types()[$state] ?? $state),
-                TextColumn::make('opening_balance')
-                    ->label('Opening balance')
-                    ->money('BDT')
-                    ->sortable(),
+                TextColumn::make('opening_balance')->label(__('Opening Balance'))->money('BDT')->alignEnd()->sortable(),
                 TextColumn::make('receivable')
-                    ->label('Receivable (পাওনা)')
+                    ->label(__('Receivable'))
                     ->state(fn (Customer $record): float => $record->currentReceivable())
                     ->money('BDT')
+                    ->alignEnd()
                     ->color(fn (Customer $record): string => $record->currentReceivable() > 0 ? 'warning' : 'success'),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

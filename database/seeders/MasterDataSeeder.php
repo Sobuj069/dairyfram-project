@@ -37,11 +37,11 @@ class MasterDataSeeder extends Seeder
         }
 
         $sheds = [
-            ['code' => 'SH-01', 'name' => 'Cow Shed 1 (গাভী)', 'type' => 'Cow', 'capacity' => 20],
-            ['code' => 'SH-02', 'name' => 'Calf Shed (বাছুর)', 'type' => 'Cow', 'capacity' => 15],
-            ['code' => 'SH-03', 'name' => 'Goat Shed (ছাগল)', 'type' => 'Goat', 'capacity' => 30],
-            ['code' => 'PH-01', 'name' => 'Poultry House 1 (মুরগি)', 'type' => 'Chicken', 'capacity' => 1000],
-            ['code' => 'DH-01', 'name' => 'Duck House 1 (হাঁস)', 'type' => 'Duck', 'capacity' => 500],
+            ['code' => 'SH-01', 'name' => 'Cow Shed 1', 'type' => 'Cow', 'capacity' => 20],
+            ['code' => 'SH-02', 'name' => 'Calf Shed', 'type' => 'Cow', 'capacity' => 15],
+            ['code' => 'SH-03', 'name' => 'Goat Shed', 'type' => 'Goat', 'capacity' => 30],
+            ['code' => 'PH-01', 'name' => 'Poultry House 1', 'type' => 'Chicken', 'capacity' => 1000],
+            ['code' => 'DH-01', 'name' => 'Duck House 1', 'type' => 'Duck', 'capacity' => 500],
         ];
 
         foreach ($sheds as $shed) {
@@ -63,9 +63,9 @@ class MasterDataSeeder extends Seeder
         }
 
         $categories = [
-            'Labour (শ্রমিক)', 'Electricity (বিদ্যুৎ)', 'Water (পানি)', 'Rent (ভাড়া)',
-            'Transport (পরিবহন)', 'Veterinary Fee (ডাক্তার)', 'Repair & Maintenance (মেরামত)',
-            'Fuel (জ্বালানি)', 'Office & Misc (অন্যান্য)',
+            'Labour', 'Electricity', 'Water', 'Rent',
+            'Transport', 'Veterinary Fee', 'Repair & Maintenance',
+            'Fuel', 'Office & Misc',
         ];
 
         foreach ($categories as $name) {

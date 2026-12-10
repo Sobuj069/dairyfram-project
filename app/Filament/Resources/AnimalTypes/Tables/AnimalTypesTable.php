@@ -16,42 +16,19 @@ class AnimalTypesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('name_bn')
-                    ->searchable(),
+                TextColumn::make('name')->label(__('Name (English)'))->searchable()->sortable(),
+                TextColumn::make('name_bn')->label(__('Name (Bangla)'))->searchable()->placeholder('-'),
                 TextColumn::make('tracking_mode')
+                    ->label(__('Tracking Mode'))
                     ->badge()
                     ->color(fn (string $state): string => $state === 'batch' ? 'warning' : 'success')
                     ->formatStateUsing(fn (string $state): string => AnimalType::trackingModes()[$state] ?? $state),
-                TextColumn::make('gestation_days')
-                    ->numeric()
-                    ->sortable(),
-                IconColumn::make('produces_milk')
-                    ->boolean(),
-                IconColumn::make('produces_eggs')
-                    ->boolean(),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('gestation_days')->label(__('Gestation Days'))->numeric()->alignEnd()->placeholder('-')->sortable(),
+                IconColumn::make('produces_milk')->label(__('Produces Milk'))->boolean(),
+                IconColumn::make('produces_eggs')->label(__('Produces Eggs'))->boolean(),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

@@ -19,9 +19,9 @@ class PregnancyCheck extends Model
     public static function results(): array
     {
         return [
-            'pregnant' => 'Pregnant (গর্ভবতী)',
-            'not_pregnant' => 'Not Pregnant (নয়)',
-            'uncertain' => 'Uncertain (অনিশ্চিত)',
+            'pregnant' => __('Pregnant'),
+            'not_pregnant' => __('Not Pregnant'),
+            'uncertain' => __('Uncertain'),
         ];
     }
 

@@ -31,13 +31,29 @@ class ItemResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCube;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Feed & Inventory';
-
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $navigationLabel = 'Items & Stock';
-
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Feed & Inventory');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Items & Stock');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Item');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Items & Stock');
+    }
 
     public static function canViewAny(): bool
     {
@@ -47,20 +63,20 @@ class ItemResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Inventory Item (খাবার / ওষুধ / যন্ত্রপাতি)')
+            Section::make(__('Inventory Item'))
                 ->columns(3)
                 ->columnSpanFull()
                 ->schema([
-                    TextInput::make('name')->required()->maxLength(255),
-                    TextInput::make('sku')->unique(ignoreRecord: true)->maxLength(80),
-                    Select::make('type')->options(Item::types())->default(Item::TYPE_FEED)->required(),
-                    Select::make('unit_id')->label('Unit')->relationship('unit', 'name')->preload()->required(),
-                    TextInput::make('current_stock')->numeric()->default(0)->helperText('ক্রয়/বিতরণ হলে অটো আপডেট হবে'),
-                    TextInput::make('avg_cost')->label('Avg Cost / Unit')->numeric()->prefix('৳')->default(0),
-                    TextInput::make('reorder_level')->label('Low Stock Alert Level')->numeric()->default(0),
-                    DatePicker::make('expiry_date'),
-                    Toggle::make('is_active')->default(true)->inline(false),
-                    Textarea::make('notes')->columnSpanFull(),
+                    TextInput::make('name')->label(__('Name'))->required()->maxLength(255),
+                    TextInput::make('sku')->label(__('SKU'))->unique(ignoreRecord: true)->maxLength(80),
+                    Select::make('type')->label(__('Type'))->options(Item::types())->default(Item::TYPE_FEED)->required(),
+                    Select::make('unit_id')->label(__('Unit'))->relationship('unit', 'name')->preload()->required(),
+                    TextInput::make('current_stock')->label(__('Current Stock'))->numeric()->default(0)->helperText(__('Updates automatically on purchase and usage')),
+                    TextInput::make('avg_cost')->label(__('Avg Cost / Unit'))->numeric()->prefix('৳')->default(0),
+                    TextInput::make('reorder_level')->label(__('Low Stock Alert Level'))->numeric()->default(0),
+                    DatePicker::make('expiry_date')->label(__('Expiry Date')),
+                    Toggle::make('is_active')->label(__('Active'))->default(true)->inline(false),
+                    Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
                 ]),
         ]);
     }
@@ -69,22 +85,31 @@ class ItemResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()->sortable(),
+                TextColumn::make('name')->label(__('Name'))->searchable()->sortable(),
                 TextColumn::make('type')
+                    ->label(__('Type'))
                     ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        Item::TYPE_FEED => 'success',
+                        Item::TYPE_MEDICINE => 'warning',
+                        Item::TYPE_EQUIPMENT => 'info',
+                        default => 'gray',
+                    })
                     ->formatStateUsing(fn (string $state): string => Item::types()[$state] ?? $state),
                 TextColumn::make('current_stock')
-                    ->label('Stock')
+                    ->label(__('Stock'))
                     ->formatStateUsing(fn (Item $record): string => number_format((float) $record->current_stock, 2).' '.($record->unit?->short_name ?? ''))
                     ->color(fn (Item $record): string => $record->reorder_level > 0 && $record->current_stock <= $record->reorder_level ? 'danger' : 'success')
+                    ->badge()
+                    ->alignEnd()
                     ->sortable(),
-                TextColumn::make('avg_cost')->money('BDT')->sortable(),
-                TextColumn::make('reorder_level')->label('Alert At'),
-                TextColumn::make('expiry_date')->date()->default('-'),
-                IconColumn::make('is_active')->boolean(),
+                TextColumn::make('avg_cost')->label(__('Avg Cost'))->money('BDT')->alignEnd()->sortable(),
+                TextColumn::make('reorder_level')->label(__('Alert At'))->alignEnd(),
+                TextColumn::make('expiry_date')->label(__('Expiry'))->date()->placeholder('-'),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
             ->filters([
-                SelectFilter::make('type')->options(Item::types()),
+                SelectFilter::make('type')->label(__('Type'))->options(Item::types()),
             ])
             ->recordActions([EditAction::make(), DeleteAction::make()]);
     }

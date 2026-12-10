@@ -17,10 +17,10 @@ class Attendance extends Model
     public static function statuses(): array
     {
         return [
-            'present' => 'Present (উপস্থিত)',
-            'absent' => 'Absent (অনুপস্থিত)',
-            'half_day' => 'Half Day (অর্ধেক দিন)',
-            'leave' => 'Leave (ছুটি)',
+            'present' => __('Present'),
+            'absent' => __('Absent'),
+            'half_day' => __('Half Day'),
+            'leave' => __('Leave'),
         ];
     }
 

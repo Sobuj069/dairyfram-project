@@ -34,19 +34,19 @@ class Batch extends Model
     public static function batchTypes(): array
     {
         return [
-            'broiler' => 'Broiler (ব্রয়লার)',
-            'layer' => 'Layer (লেয়ার)',
-            'sonali' => 'Sonali / Deshi (সোনালি/দেশি)',
-            'duck' => 'Duck (হাঁস)',
-            'other' => 'Other (অন্যান্য)',
+            'broiler' => __('Broiler'),
+            'layer' => __('Layer'),
+            'sonali' => __('Sonali / Deshi'),
+            'duck' => __('Duck'),
+            'other' => __('Other'),
         ];
     }
 
     public static function statuses(): array
     {
         return [
-            self::STATUS_RUNNING => 'Running (চলমান)',
-            self::STATUS_CLOSED => 'Closed (বন্ধ)',
+            self::STATUS_RUNNING => __('Running'),
+            self::STATUS_CLOSED => __('Closed'),
         ];
     }
 

@@ -29,8 +29,8 @@ class AnimalType extends Model
     public static function trackingModes(): array
     {
         return [
-            self::TRACKING_INDIVIDUAL => 'Individual (প্রতিটা আলাদা)',
-            self::TRACKING_BATCH => 'Batch (দল হিসেবে)',
+            self::TRACKING_INDIVIDUAL => __('Individual (Per Animal)'),
+            self::TRACKING_BATCH => __('Batch (Flock / Group)'),
         ];
     }
 

@@ -10,7 +10,10 @@ class IncomeExpenseChart extends ChartWidget
 {
     protected static ?int $sort = 2;
 
-    protected ?string $heading = 'Monthly Cash IN vs OUT (Last 6 Months)';
+    public function getHeading(): string
+    {
+        return __('Monthly Cash IN vs OUT (Last 6 Months)');
+    }
 
     public static function canView(): bool
     {
@@ -36,12 +39,12 @@ class IncomeExpenseChart extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Cash IN (৳)',
+                    'label' => __('Cash IN (৳)'),
                     'data' => $inData,
                     'backgroundColor' => '#10b981',
                 ],
                 [
-                    'label' => 'Cash OUT (৳)',
+                    'label' => __('Cash OUT (৳)'),
                     'data' => $outData,
                     'backgroundColor' => '#ef4444',
                 ],

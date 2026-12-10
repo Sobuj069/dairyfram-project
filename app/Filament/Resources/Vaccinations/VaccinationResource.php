@@ -20,6 +20,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -30,11 +31,27 @@ class VaccinationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCheckBadge;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Health';
-
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $navigationLabel = 'Vaccinations (টিকা)';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Health');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Vaccinations');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Vaccination');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Vaccinations');
+    }
 
     public static function canViewAny(): bool
     {
@@ -44,27 +61,27 @@ class VaccinationResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Select::make('vaccine_id')->label('Vaccine')->relationship('vaccine', 'name')->searchable()->preload()->required(),
+            Select::make('vaccine_id')->label(__('Vaccine'))->relationship('vaccine', 'name')->searchable()->preload()->required(),
             MorphToSelect::make('target')
-                ->label('Animal / Batch')
+                ->label(__('Animal / Batch'))
                 ->types([
-                    Type::make(Animal::class)->label('Animal')->titleAttribute('tag_no'),
-                    Type::make(Batch::class)->label('Batch')->titleAttribute('batch_no'),
+                    Type::make(Animal::class)->label(__('Animal'))->titleAttribute('tag_no'),
+                    Type::make(Batch::class)->label(__('Batch'))->titleAttribute('batch_no'),
                 ])
                 ->searchable()
                 ->preload()
                 ->required()
                 ->columnSpanFull(),
             Select::make('item_id')
-                ->label('Vaccine Stock Item (optional)')
+                ->label(__('Vaccine Stock Item'))
                 ->options(fn () => Item::where('type', Item::TYPE_MEDICINE)->pluck('name', 'id'))
                 ->searchable(),
-            TextInput::make('qty_used')->numeric()->default(0),
-            DatePicker::make('date')->default(now())->required(),
-            DatePicker::make('next_due_date')->label('Next Due Date'),
-            TextInput::make('cost')->numeric()->prefix('৳')->default(0),
-            TextInput::make('administered_by')->maxLength(255),
-            Textarea::make('notes')->columnSpanFull(),
+            TextInput::make('qty_used')->label(__('Qty Used'))->numeric()->default(0),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            DatePicker::make('next_due_date')->label(__('Next Due Date')),
+            TextInput::make('cost')->label(__('Cost'))->numeric()->prefix('৳')->default(0),
+            TextInput::make('administered_by')->label(__('Administered By'))->maxLength(255),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -72,13 +89,15 @@ class VaccinationResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('vaccine.name')->searchable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('vaccine.name')->label(__('Vaccine'))->searchable(),
                 TextColumn::make('target_id')
-                    ->label('Target')
+                    ->label(__('Target'))
+                    ->badge()
+                    ->color('primary')
                     ->formatStateUsing(fn (Vaccination $record): string => $record->target?->display_name ?? '-'),
-                TextColumn::make('next_due_date')->date()->color('warning')->default('-'),
-                TextColumn::make('cost')->money('BDT'),
+                TextColumn::make('next_due_date')->label(__('Next Due Date'))->date()->badge()->color('warning')->placeholder('-'),
+                TextColumn::make('cost')->label(__('Cost'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT')),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

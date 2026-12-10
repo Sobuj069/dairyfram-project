@@ -26,18 +26,18 @@ class BreedingRecord extends Model
     public static function methods(): array
     {
         return [
-            'ai' => 'AI (কৃত্রিম প্রজনন)',
-            'natural' => 'Natural (প্রাকৃতিক)',
+            'ai' => __('Artificial Insemination (AI)'),
+            'natural' => __('Natural'),
         ];
     }
 
     public static function statuses(): array
     {
         return [
-            'pending' => 'Pending (অপেক্ষমাণ)',
-            'pregnant' => 'Pregnant (গর্ভবতী)',
-            'failed' => 'Failed (ব্যর্থ)',
-            'calved' => 'Calved (প্রসব হয়েছে)',
+            'pending' => __('Pending'),
+            'pregnant' => __('Pregnant'),
+            'failed' => __('Failed'),
+            'calved' => __('Calved'),
         ];
     }
 

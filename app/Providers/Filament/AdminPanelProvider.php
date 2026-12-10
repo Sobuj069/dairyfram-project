@@ -20,6 +20,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -31,26 +32,39 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Dairy Farm')
+            ->brandName(fn (): string => __('Dairy Farm'))
             ->defaultThemeMode(ThemeMode::Light)
             ->darkMode(true)
             ->themeSwitcher(true)
             ->colors([
                 'primary' => Color::Emerald,
+                'info' => Color::Sky,
+                'success' => Color::Green,
+                'warning' => Color::Amber,
+                'danger' => Color::Rose,
+                'gray' => Color::Slate,
             ])
             ->sidebarCollapsibleOnDesktop()
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'">'),
+            )
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn () => view('filament.hooks.locale-switcher'),
+            )
             ->navigationGroups([
-                NavigationGroup::make('Livestock'),
-                NavigationGroup::make('Feed & Inventory'),
-                NavigationGroup::make('Health'),
-                NavigationGroup::make('Breeding & Production'),
-                NavigationGroup::make('Sales & Finance'),
-                NavigationGroup::make('HR & Payroll'),
-                NavigationGroup::make('Reports'),
-                NavigationGroup::make('Contacts'),
-                NavigationGroup::make('Accounts'),
-                NavigationGroup::make('Setup'),
-                NavigationGroup::make('System'),
+                NavigationGroup::make(fn (): string => __('Livestock')),
+                NavigationGroup::make(fn (): string => __('Feed & Inventory')),
+                NavigationGroup::make(fn (): string => __('Health')),
+                NavigationGroup::make(fn (): string => __('Breeding & Production')),
+                NavigationGroup::make(fn (): string => __('Sales & Finance')),
+                NavigationGroup::make(fn (): string => __('HR & Payroll')),
+                NavigationGroup::make(fn (): string => __('Reports')),
+                NavigationGroup::make(fn (): string => __('Contacts')),
+                NavigationGroup::make(fn (): string => __('Accounts')),
+                NavigationGroup::make(fn (): string => __('Setup')),
+                NavigationGroup::make(fn (): string => __('System')),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -61,10 +75,6 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 AccountWidget::class,
             ])
-            ->renderHook(
-                PanelsRenderHook::USER_MENU_BEFORE,
-                fn () => view('filament.hooks.locale-switcher'),
-            )
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,

@@ -36,10 +36,10 @@ class Item extends Model
     public static function types(): array
     {
         return [
-            self::TYPE_FEED => 'Feed (খাবার)',
-            self::TYPE_MEDICINE => 'Medicine / Vaccine (ওষুধ/টিকা)',
-            self::TYPE_EQUIPMENT => 'Equipment (যন্ত্রপাতি)',
-            self::TYPE_PRODUCT => 'Product (উৎপাদিত পণ্য)',
+            self::TYPE_FEED => __('Feed'),
+            self::TYPE_MEDICINE => __('Medicine / Vaccine'),
+            self::TYPE_EQUIPMENT => __('Equipment'),
+            self::TYPE_PRODUCT => __('Product'),
         ];
     }
 

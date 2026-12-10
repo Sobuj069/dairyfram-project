@@ -16,48 +16,24 @@ class SuppliersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('company')
-                    ->searchable(),
-                TextColumn::make('phone')
-                    ->searchable(),
-                TextColumn::make('email')
-                    ->label('Email address')
-                    ->searchable(),
+                TextColumn::make('name')->label(__('Name'))->searchable()->sortable(),
+                TextColumn::make('company')->label(__('Company'))->searchable()->placeholder('-'),
+                TextColumn::make('phone')->label(__('Phone'))->searchable()->placeholder('-'),
                 TextColumn::make('type')
+                    ->label(__('Type'))
                     ->badge()
+                    ->color('info')
                     ->formatStateUsing(fn (string $state): string => Supplier::types()[$state] ?? $state),
-                TextColumn::make('opening_balance')
-                    ->label('Opening balance')
-                    ->money('BDT')
-                    ->sortable(),
+                TextColumn::make('opening_balance')->label(__('Opening Balance'))->money('BDT')->alignEnd()->sortable(),
                 TextColumn::make('payable')
-                    ->label('Payable (আমাদের বাকি)')
+                    ->label(__('Payable'))
                     ->state(fn (Supplier $record): float => $record->currentPayable())
                     ->money('BDT')
+                    ->alignEnd()
                     ->color(fn (Supplier $record): string => $record->currentPayable() > 0 ? 'danger' : 'success'),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

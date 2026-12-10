@@ -24,9 +24,27 @@ class AttendanceResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
-    protected static string|UnitEnum|null $navigationGroup = 'HR & Payroll';
-
     protected static ?int $navigationSort = 2;
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('HR & Payroll');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Attendances');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Attendance');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Attendances');
+    }
 
     public static function canViewAny(): bool
     {
@@ -36,10 +54,10 @@ class AttendanceResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Select::make('employee_id')->relationship('employee', 'name')->searchable()->preload()->required(),
-            DatePicker::make('date')->default(now())->required(),
-            Select::make('status')->options(Attendance::statuses())->default('present')->required(),
-            TextInput::make('notes')->maxLength(255),
+            Select::make('employee_id')->label(__('Employee'))->relationship('employee', 'name')->searchable()->preload()->required(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            Select::make('status')->label(__('Status'))->options(Attendance::statuses())->default('present')->required(),
+            TextInput::make('notes')->label(__('Notes'))->maxLength(255),
         ]);
     }
 
@@ -47,16 +65,18 @@ class AttendanceResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('employee.name')->searchable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('employee.name')->label(__('Employee'))->searchable(),
                 TextColumn::make('status')
+                    ->label(__('Status'))
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => Attendance::statuses()[$state] ?? $state)
                     ->color(fn (string $state): string => match ($state) {
                         'present' => 'success',
                         'absent' => 'danger',
                         default => 'warning',
                     }),
-                TextColumn::make('notes')->default('-'),
+                TextColumn::make('notes')->label(__('Notes'))->placeholder('-'),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

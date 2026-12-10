@@ -17,15 +17,24 @@ class BatchProfitLossReport extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPresentationChartLine;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Reports';
-
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $navigationLabel = 'Poultry Batch P&L';
-
-    protected static ?string $title = 'Poultry & Duck Batch P&L (মুরগি/হাঁস লাভ-ক্ষতি)';
-
     protected string $view = 'filament.pages.batch-profit-loss-report';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Reports');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Poultry Batch P&L');
+    }
+
+    public function getTitle(): string
+    {
+        return __('Poultry & Duck Batch P&L');
+    }
 
     public ?int $animalTypeId = null;
 

@@ -55,28 +55,28 @@ class Animal extends Model
     public static function statuses(): array
     {
         return [
-            self::STATUS_ACTIVE => 'Active',
-            self::STATUS_PREGNANT => 'Pregnant (গর্ভবতী)',
-            self::STATUS_LACTATING => 'Lactating (দুধ দিচ্ছে)',
-            self::STATUS_DRY => 'Dry (দুধ বন্ধ)',
-            self::STATUS_SICK => 'Sick (অসুস্থ)',
-            self::STATUS_SOLD => 'Sold (বিক্রি)',
-            self::STATUS_DEAD => 'Dead (মৃত)',
-            self::STATUS_SLAUGHTERED => 'Slaughtered (জবাই)',
+            self::STATUS_ACTIVE => __('Active'),
+            self::STATUS_PREGNANT => __('Pregnant'),
+            self::STATUS_LACTATING => __('Lactating'),
+            self::STATUS_DRY => __('Dry'),
+            self::STATUS_SICK => __('Sick'),
+            self::STATUS_SOLD => __('Sold'),
+            self::STATUS_DEAD => __('Dead'),
+            self::STATUS_SLAUGHTERED => __('Slaughtered'),
         ];
     }
 
     public static function categories(): array
     {
         return [
-            'cow' => 'Cow (গাভী)',
-            'bull' => 'Bull (ষাঁড়)',
-            'heifer' => 'Heifer (বকনা)',
-            'calf' => 'Calf (বাছুর)',
-            'fattening' => 'Fattening (মোটাতাজাকরণ)',
-            'doe' => 'Doe (ছাগী)',
-            'buck' => 'Buck (পাঁঠা)',
-            'kid' => 'Kid (ছাগল বাচ্চা)',
+            'cow' => __('Cow'),
+            'bull' => __('Bull'),
+            'heifer' => __('Heifer'),
+            'calf' => __('Calf'),
+            'fattening' => __('Fattening'),
+            'doe' => __('Doe'),
+            'buck' => __('Buck'),
+            'kid' => __('Kid'),
         ];
     }
 

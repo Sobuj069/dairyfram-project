@@ -16,6 +16,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -26,11 +27,27 @@ class BreedingRecordResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Breeding & Production';
-
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $navigationLabel = 'Breeding / AI';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Breeding & Production');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Breeding / AI');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Breeding Record');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Breeding / AI');
+    }
 
     public static function canViewAny(): bool
     {
@@ -41,23 +58,23 @@ class BreedingRecordResource extends Resource
     {
         return $schema->components([
             Select::make('animal_id')
-                ->label('Female Animal')
+                ->label(__('Female Animal'))
                 ->options(fn () => Animal::living()->where('gender', 'female')->pluck('tag_no', 'id'))
                 ->searchable()
                 ->required(),
-            DatePicker::make('date')->default(now())->required(),
-            Select::make('method')->options(BreedingRecord::methods())->default('ai')->required(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            Select::make('method')->label(__('Method'))->options(BreedingRecord::methods())->default('ai')->required(),
             Select::make('sire_id')
-                ->label('Bull / Sire (if natural)')
+                ->label(__('Bull / Sire (if natural)'))
                 ->options(fn () => Animal::living()->where('gender', 'male')->pluck('tag_no', 'id'))
                 ->searchable(),
-            TextInput::make('semen_breed')->maxLength(120),
-            TextInput::make('semen_code')->maxLength(120),
-            TextInput::make('technician')->maxLength(120),
-            TextInput::make('cost')->numeric()->prefix('৳')->default(0),
-            DatePicker::make('expected_calving_date')->helperText('খালি রাখলে অটো হিসাব হবে'),
-            Select::make('status')->options(BreedingRecord::statuses())->default('pending')->required(),
-            Textarea::make('notes')->columnSpanFull(),
+            TextInput::make('semen_breed')->label(__('Semen Breed'))->maxLength(120),
+            TextInput::make('semen_code')->label(__('Semen Code'))->maxLength(120),
+            TextInput::make('technician')->label(__('Technician'))->maxLength(120),
+            TextInput::make('cost')->label(__('Cost'))->numeric()->prefix('৳')->default(0),
+            DatePicker::make('expected_calving_date')->label(__('Expected Birth Date'))->helperText(__('Leave empty to calculate automatically')),
+            Select::make('status')->label(__('Status'))->options(BreedingRecord::statuses())->default('pending')->required(),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -65,13 +82,21 @@ class BreedingRecordResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('animal.tag_no')->label('Animal')->searchable(),
-                TextColumn::make('method')->badge(),
-                TextColumn::make('semen_breed')->default('-'),
-                TextColumn::make('expected_calving_date')->date()->label('Expected Birth')->sortable(),
-                TextColumn::make('status')->badge(),
-                TextColumn::make('cost')->money('BDT'),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('animal.tag_no')->label(__('Animal'))->badge()->color('primary')->searchable(),
+                TextColumn::make('method')->label(__('Method'))->badge()->color('info')->formatStateUsing(fn (string $state): string => BreedingRecord::methods()[$state] ?? $state),
+                TextColumn::make('semen_breed')->label(__('Semen Breed'))->placeholder('-'),
+                TextColumn::make('expected_calving_date')->label(__('Expected Birth'))->date()->sortable(),
+                TextColumn::make('status')
+                    ->label(__('Status'))
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => BreedingRecord::statuses()[$state] ?? $state)
+                    ->color(fn (string $state): string => match ($state) {
+                        'pregnant', 'calved' => 'success',
+                        'failed' => 'danger',
+                        default => 'warning',
+                    }),
+                TextColumn::make('cost')->label(__('Cost'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT')),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

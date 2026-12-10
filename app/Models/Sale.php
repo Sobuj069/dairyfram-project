@@ -30,21 +30,21 @@ class Sale extends Model
     public static function categories(): array
     {
         return [
-            'milk' => 'Milk (দুধ)',
-            'egg' => 'Egg (ডিম)',
-            'animal' => 'Animal (গরু/ছাগল)',
-            'poultry' => 'Poultry / Duck (মুরগি/হাঁস)',
-            'manure' => 'Manure / Compost (গোবর/সার)',
-            'mixed' => 'Mixed (মিশ্র)',
+            'milk' => __('Milk'),
+            'egg' => __('Egg'),
+            'animal' => __('Animal'),
+            'poultry' => __('Poultry / Duck'),
+            'manure' => __('Manure / Compost'),
+            'mixed' => __('Mixed'),
         ];
     }
 
     public static function paymentStatuses(): array
     {
         return [
-            'paid' => 'Paid (পরিশোধ)',
-            'partial' => 'Partial (আংশিক)',
-            'unpaid' => 'Unpaid (বাকি)',
+            'paid' => __('Paid'),
+            'partial' => __('Partial'),
+            'unpaid' => __('Unpaid'),
         ];
     }
 

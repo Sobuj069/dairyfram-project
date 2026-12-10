@@ -88,6 +88,22 @@ class AdminPanelTest extends TestCase
         $this->actingAs($user)->get('/admin')->assertForbidden();
     }
 
+    public function test_locale_switcher_separates_english_and_bangla_cleanly(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->get('/admin/locale/en')->assertRedirect();
+        $englishResponse = $this->get('/admin/animals')->assertOk();
+        $englishResponse->assertDontSee('পশু');
+        $englishResponse->assertDontSee('গরু');
+
+        $this->get('/admin/locale/bn')->assertRedirect();
+        $banglaResponse = $this->get('/admin/animals')->assertOk();
+        $banglaResponse->assertSee('গরু ও ছাগল');
+
+        $this->get('/admin/locale/en')->assertRedirect();
+    }
+
     public function test_master_data_is_seeded(): void
     {
         $this->assertDatabaseHas('animal_types', ['name' => 'Cow', 'tracking_mode' => 'individual']);

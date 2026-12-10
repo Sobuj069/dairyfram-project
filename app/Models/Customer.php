@@ -20,10 +20,10 @@ class Customer extends Model
     public static function types(): array
     {
         return [
-            'retail' => 'খুচরা',
-            'wholesale' => 'পাইকারি',
-            'milk_daily' => 'দৈনিক দুধ ক্রেতা',
-            'other' => 'অন্যান্য',
+            'retail' => __('Retail'),
+            'wholesale' => __('Wholesale'),
+            'milk_daily' => __('Daily Milk Buyer'),
+            'other' => __('Other'),
         ];
     }
 

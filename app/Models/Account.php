@@ -17,9 +17,9 @@ class Account extends Model
     public static function types(): array
     {
         return [
-            'cash' => 'ক্যাশ',
-            'bank' => 'ব্যাংক',
-            'mobile_banking' => 'মোবাইল ব্যাংকিং (bKash/Nagad)',
+            'cash' => __('Cash'),
+            'bank' => __('Bank'),
+            'mobile_banking' => __('Mobile Banking'),
         ];
     }
 

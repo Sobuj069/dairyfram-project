@@ -15,24 +15,25 @@ class BreedForm
     {
         return $schema
             ->components([
-                Section::make('Breed (জাত)')
+                Section::make(__('Breed'))
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
                         Select::make('animal_type_id')
-                            ->label('Animal type')
+                            ->label(__('Animal Type'))
                             ->relationship('animalType', 'name')
                             ->searchable()
                             ->preload()
                             ->required(),
                         TextInput::make('name')
+                            ->label(__('Name'))
                             ->required()
                             ->maxLength(255),
                         TextInput::make('origin')
-                            ->label('Origin (উৎপত্তি)')
+                            ->label(__('Origin'))
                             ->maxLength(255),
-                        Toggle::make('is_active')->label('Active')->default(true)->inline(false),
-                        Textarea::make('description')->columnSpanFull(),
+                        Toggle::make('is_active')->label(__('Active'))->default(true)->inline(false),
+                        Textarea::make('description')->label(__('Description'))->columnSpanFull(),
                     ]),
             ]);
     }

@@ -16,29 +16,32 @@ class AccountForm
     {
         return $schema
             ->components([
-                Section::make('Account (ক্যাশ / ব্যাংক / মোবাইল ব্যাংকিং)')
+                Section::make(__('Account'))
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
-                        TextInput::make('name')->required()->maxLength(255),
+                        TextInput::make('name')->label(__('Name'))->required()->maxLength(255),
                         Select::make('type')
+                            ->label(__('Type'))
                             ->options(Account::types())
                             ->default('cash')
                             ->native(false)
                             ->live()
                             ->required(),
                         TextInput::make('bank_name')
+                            ->label(__('Bank Name'))
                             ->maxLength(255)
                             ->visible(fn (Get $get) => $get('type') === 'bank'),
                         TextInput::make('account_no')
-                            ->label('Account / Mobile no.')
+                            ->label(__('Account / Mobile No.'))
                             ->maxLength(255)
                             ->visible(fn (Get $get) => $get('type') !== 'cash'),
                         TextInput::make('opening_balance')
+                            ->label(__('Opening Balance'))
                             ->numeric()
                             ->prefix('৳')
                             ->default(0),
-                        Toggle::make('is_active')->label('Active')->default(true)->inline(false),
+                        Toggle::make('is_active')->label(__('Active'))->default(true)->inline(false),
                     ]),
             ]);
     }

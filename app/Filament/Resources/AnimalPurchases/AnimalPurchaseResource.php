@@ -26,6 +26,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -36,13 +37,29 @@ class AnimalPurchaseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Livestock';
-
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Animal Purchases';
-
     protected static ?string $recordTitleAttribute = 'invoice_no';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Livestock');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Animal Purchases');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Animal Purchase');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Animal Purchases');
+    }
 
     public static function canViewAny(): bool
     {
@@ -52,37 +69,39 @@ class AnimalPurchaseResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Purchase Invoice (পশু ক্রয়)')
+            Section::make(__('Purchase Invoice'))
                 ->columns(3)
                 ->columnSpanFull()
                 ->schema([
                     TextInput::make('invoice_no')
-                        ->placeholder('Auto generated if empty')
+                        ->label(__('Invoice No.'))
+                        ->placeholder(__('Auto generated if empty'))
                         ->unique(ignoreRecord: true),
                     Select::make('supplier_id')
-                        ->label('Supplier / Haat')
+                        ->label(__('Supplier / Market'))
                         ->relationship('supplier', 'name')
                         ->searchable()
                         ->preload(),
-                    DatePicker::make('purchase_date')->default(now())->required(),
-                    TextInput::make('transport_cost')->numeric()->prefix('৳')->default(0),
-                    TextInput::make('other_cost')->label('Hasil / Other Cost')->numeric()->prefix('৳')->default(0),
-                    TextInput::make('paid_amount')->label('Paid Amount')->numeric()->prefix('৳')->default(0),
+                    DatePicker::make('purchase_date')->label(__('Purchase Date'))->default(now())->required(),
+                    TextInput::make('transport_cost')->label(__('Transport Cost'))->numeric()->prefix('৳')->default(0),
+                    TextInput::make('other_cost')->label(__('Market Fee / Other Cost'))->numeric()->prefix('৳')->default(0),
+                    TextInput::make('paid_amount')->label(__('Paid Amount'))->numeric()->prefix('৳')->default(0),
                     Select::make('account_id')
-                        ->label('Paid From Account')
+                        ->label(__('Paid From Account'))
                         ->relationship('account', 'name')
                         ->preload(),
-                    Textarea::make('notes')->columnSpan(2),
+                    Textarea::make('notes')->label(__('Notes'))->columnSpan(2),
                 ]),
-            Section::make('Purchased Animals / Batches')
+            Section::make(__('Purchased Animals / Batches'))
                 ->columnSpanFull()
                 ->schema([
                     Repeater::make('items')
+                        ->label(__('Items'))
                         ->relationship()
                         ->columns(4)
                         ->schema([
                             Select::make('animal_type_id')
-                                ->label('Type')
+                                ->label(__('Type'))
                                 ->options(fn () => AnimalType::pluck('name', 'id'))
                                 ->live()
                                 ->afterStateUpdated(function (?string $state, Set $set): void {
@@ -91,58 +110,52 @@ class AnimalPurchaseResource extends Resource
                                 })
                                 ->required(),
                             Select::make('breed_id')
-                                ->label('Breed')
+                                ->label(__('Breed'))
                                 ->options(fn (Get $get) => $get('animal_type_id')
                                     ? Breed::where('animal_type_id', $get('animal_type_id'))->pluck('name', 'id')
                                     : Breed::pluck('name', 'id'))
                                 ->searchable(),
                             Select::make('shed_id')
-                                ->label('Shed')
+                                ->label(__('Shed'))
                                 ->options(fn () => Shed::pluck('name', 'id'))
                                 ->searchable(),
                             TextInput::make('tracking_mode')
+                                ->label(__('Tracking Mode'))
                                 ->default(AnimalType::TRACKING_INDIVIDUAL)
                                 ->readOnly(),
-                            // Individual fields
                             TextInput::make('tag_no')
-                                ->label('Tag No.')
+                                ->label(__('Tag No.'))
                                 ->visible(fn (Get $get) => $get('tracking_mode') !== AnimalType::TRACKING_BATCH),
                             TextInput::make('name')
-                                ->label('Animal Name')
+                                ->label(__('Animal Name'))
                                 ->visible(fn (Get $get) => $get('tracking_mode') !== AnimalType::TRACKING_BATCH),
                             Select::make('gender')
-                                ->options(['female' => 'Female', 'male' => 'Male'])
+                                ->label(__('Gender'))
+                                ->options(['female' => __('Female'), 'male' => __('Male')])
                                 ->default('female')
                                 ->visible(fn (Get $get) => $get('tracking_mode') !== AnimalType::TRACKING_BATCH),
                             Select::make('category')
+                                ->label(__('Category'))
                                 ->options(Animal::categories())
                                 ->default('cow')
                                 ->visible(fn (Get $get) => $get('tracking_mode') !== AnimalType::TRACKING_BATCH),
                             TextInput::make('weight_kg')
-                                ->label('Weight (kg)')
+                                ->label(__('Weight (kg)'))
                                 ->numeric()
                                 ->visible(fn (Get $get) => $get('tracking_mode') !== AnimalType::TRACKING_BATCH),
-                            // Batch fields
                             TextInput::make('batch_no')
-                                ->label('Batch No.')
+                                ->label(__('Batch No.'))
                                 ->visible(fn (Get $get) => $get('tracking_mode') === AnimalType::TRACKING_BATCH),
                             TextInput::make('batch_name')
-                                ->label('Batch Name')
+                                ->label(__('Batch Name'))
                                 ->visible(fn (Get $get) => $get('tracking_mode') === AnimalType::TRACKING_BATCH),
                             Select::make('batch_type')
+                                ->label(__('Batch Type'))
                                 ->options(Batch::batchTypes())
                                 ->default('broiler')
                                 ->visible(fn (Get $get) => $get('tracking_mode') === AnimalType::TRACKING_BATCH),
-                            TextInput::make('qty')
-                                ->numeric()
-                                ->default(1)
-                                ->minValue(1)
-                                ->required(),
-                            TextInput::make('unit_price')
-                                ->label('Unit Price')
-                                ->numeric()
-                                ->prefix('৳')
-                                ->required(),
+                            TextInput::make('qty')->label(__('Qty'))->numeric()->default(1)->minValue(1)->required(),
+                            TextInput::make('unit_price')->label(__('Unit Price'))->numeric()->prefix('৳')->required(),
                         ])
                         ->minItems(1)
                         ->defaultItems(1),
@@ -154,12 +167,12 @@ class AnimalPurchaseResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('invoice_no')->searchable()->sortable(),
-                TextColumn::make('supplier.name')->label('Supplier')->default('Cash / Haat'),
-                TextColumn::make('purchase_date')->date()->sortable(),
-                TextColumn::make('items_count')->counts('items')->label('Lines'),
-                TextColumn::make('total_amount')->money('BDT')->sortable(),
-                TextColumn::make('paid_amount')->money('BDT')->sortable(),
+                TextColumn::make('invoice_no')->label(__('Invoice No.'))->badge()->color('primary')->searchable()->sortable(),
+                TextColumn::make('supplier.name')->label(__('Supplier'))->placeholder(__('Cash / Market'))->searchable(),
+                TextColumn::make('purchase_date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('items_count')->counts('items')->label(__('Lines'))->badge()->color('info')->alignCenter(),
+                TextColumn::make('total_amount')->label(__('Total'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT'))->sortable(),
+                TextColumn::make('paid_amount')->label(__('Paid'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT'))->sortable(),
             ])
             ->defaultSort('purchase_date', 'desc')
             ->recordActions([

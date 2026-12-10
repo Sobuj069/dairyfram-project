@@ -22,11 +22,29 @@ class ShedResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Setup';
-
     protected static ?int $navigationSort = 3;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Setup');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Sheds');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Shed');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Sheds');
+    }
 
     public static function canViewAny(): bool
     {

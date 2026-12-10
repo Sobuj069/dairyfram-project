@@ -20,11 +20,11 @@ class Supplier extends Model
     public static function types(): array
     {
         return [
-            'animal' => 'পশু বিক্রেতা / হাট',
-            'feed' => 'খাবার',
-            'medicine' => 'ওষুধ',
-            'equipment' => 'যন্ত্রপাতি',
-            'other' => 'অন্যান্য',
+            'animal' => __('Animal / Livestock'),
+            'feed' => __('Feed'),
+            'medicine' => __('Medicine'),
+            'equipment' => __('Equipment'),
+            'other' => __('Other'),
         ];
     }
 

@@ -16,36 +16,15 @@ class BreedsTable
     {
         return $table
             ->columns([
-                TextColumn::make('animalType.name')
-                    ->label('Animal type')
-                    ->searchable(),
-                TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('origin')
-                    ->searchable(),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('animalType.name')->label(__('Animal Type'))->badge()->color('info')->sortable(),
+                TextColumn::make('name')->label(__('Name'))->searchable()->sortable(),
+                TextColumn::make('origin')->label(__('Origin'))->searchable()->placeholder('-'),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
             ->filters([
-                SelectFilter::make('animal_type_id')
-                    ->label('Animal type')
-                    ->relationship('animalType', 'name'),
+                SelectFilter::make('animal_type_id')->label(__('Animal Type'))->relationship('animalType', 'name'),
             ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

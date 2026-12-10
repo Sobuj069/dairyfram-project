@@ -26,14 +26,14 @@ class FarmStatsOverview extends StatsOverviewWidget
         $todayEggs = (int) EggRecord::where('date', $today)->sum('good_qty');
 
         $stats = [
-            Stat::make('Livestock (গরু/ছাগল)', (string) $livingAnimals)
-                ->description('Active tagged animals')
+            Stat::make(__('Livestock (Cows / Goats)'), (string) $livingAnimals)
+                ->description(__('Active tagged animals'))
                 ->color('success'),
-            Stat::make('Poultry & Ducks (মুরগি/হাঁস)', number_format($runningBirds))
-                ->description('Running batch birds')
+            Stat::make(__('Poultry & Ducks'), number_format($runningBirds))
+                ->description(__('Running batch birds'))
                 ->color('warning'),
-            Stat::make("Today's Milk (আজকের দুধ)", number_format($todayMilk, 1).' L')
-                ->description("Today's Eggs: {$todayEggs} pcs")
+            Stat::make(__("Today's Milk"), number_format($todayMilk, 1).' L')
+                ->description(__("Today's Eggs").": {$todayEggs} ".__('pcs'))
                 ->color('info'),
         ];
 
@@ -42,8 +42,8 @@ class FarmStatsOverview extends StatsOverviewWidget
             $monthOut = (float) Transaction::where('type', Transaction::TYPE_OUT)->where('date', '>=', $monthStart)->sum('amount');
             $net = $monthIn - $monthOut;
 
-            $stats[] = Stat::make('This Month Net Cashflow', '৳ '.number_format($net, 0))
-                ->description('In: ৳'.number_format($monthIn, 0).' | Out: ৳'.number_format($monthOut, 0))
+            $stats[] = Stat::make(__('This Month Net Cashflow'), '৳ '.number_format($net, 0))
+                ->description(__('In').': ৳'.number_format($monthIn, 0).' | '.__('Out').': ৳'.number_format($monthOut, 0))
                 ->color($net >= 0 ? 'success' : 'danger');
         }
 

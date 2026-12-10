@@ -9,7 +9,10 @@ class MilkProductionChart extends ChartWidget
 {
     protected static ?int $sort = 3;
 
-    protected ?string $heading = 'Daily Milk Production (Last 14 Days)';
+    public function getHeading(): string
+    {
+        return __('Daily Milk Production (Last 14 Days)');
+    }
 
     protected function getData(): array
     {
@@ -25,7 +28,7 @@ class MilkProductionChart extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Milk (Litres)',
+                    'label' => __('Milk (Litres)'),
                     'data' => $data,
                     'borderColor' => '#0ea5e9',
                     'fill' => false,

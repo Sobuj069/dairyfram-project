@@ -17,15 +17,24 @@ class QuickMilkEntry extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTableCells;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Breeding & Production';
-
     protected static ?int $navigationSort = 6;
 
-    protected static ?string $navigationLabel = 'Quick Bulk Milk Entry';
-
-    protected static ?string $title = 'Quick Daily Milk Entry (একসাথে দুধ এন্ট্রি)';
-
     protected string $view = 'filament.pages.quick-milk-entry';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Breeding & Production');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Quick Bulk Milk Entry');
+    }
+
+    public function getTitle(): string
+    {
+        return __('Quick Daily Milk Entry');
+    }
 
     public string $date = '';
 
@@ -111,7 +120,7 @@ class QuickMilkEntry extends Page
         }
 
         Notification::make()
-            ->title("Saved {$saved} milk record(s) for {$this->date}")
+            ->title(__('Saved :count milk record(s) for :date', ['count' => $saved, 'date' => $this->date]))
             ->success()
             ->send();
 

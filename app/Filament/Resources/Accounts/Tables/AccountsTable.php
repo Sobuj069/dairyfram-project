@@ -16,46 +16,25 @@ class AccountsTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->searchable(),
+                TextColumn::make('name')->label(__('Name'))->searchable()->sortable(),
                 TextColumn::make('type')
+                    ->label(__('Type'))
                     ->badge()
+                    ->color('info')
                     ->formatStateUsing(fn (string $state): string => Account::types()[$state] ?? $state),
-                TextColumn::make('account_no')
-                    ->searchable(),
-                TextColumn::make('bank_name')
-                    ->searchable(),
-                TextColumn::make('opening_balance')
-                    ->label('Opening balance')
-                    ->money('BDT')
-                    ->sortable(),
+                TextColumn::make('account_no')->label(__('Account / Mobile No.'))->searchable()->placeholder('-'),
+                TextColumn::make('bank_name')->label(__('Bank Name'))->searchable()->placeholder('-'),
+                TextColumn::make('opening_balance')->label(__('Opening Balance'))->money('BDT')->alignEnd()->sortable(),
                 TextColumn::make('current_balance')
-                    ->label('Current Balance')
+                    ->label(__('Account Balances'))
                     ->state(fn (Account $record): float => $record->currentBalance())
                     ->money('BDT')
+                    ->alignEnd()
                     ->weight('bold')
                     ->color('success'),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

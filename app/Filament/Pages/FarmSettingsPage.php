@@ -14,15 +14,24 @@ class FarmSettingsPage extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Setup';
-
     protected static ?int $navigationSort = 6;
 
-    protected static ?string $navigationLabel = 'Farm Settings';
-
-    protected static ?string $title = 'Farm Settings (ফার্ম সেটিংস)';
-
     protected string $view = 'filament.pages.farm-settings';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Setup');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Farm Settings');
+    }
+
+    public function getTitle(): string
+    {
+        return __('Farm Settings');
+    }
 
     public string $farm_name = '';
 
@@ -72,6 +81,6 @@ class FarmSettingsPage extends Page
             'default_egg_price' => $this->default_egg_price,
         ]);
 
-        Notification::make()->title('Farm settings updated')->success()->send();
+        Notification::make()->title(__('Farm settings updated'))->success()->send();
     }
 }

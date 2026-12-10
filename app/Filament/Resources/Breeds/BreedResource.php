@@ -22,11 +22,29 @@ class BreedResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Setup';
-
     protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Setup');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Breeds');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Breed');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Breeds');
+    }
 
     public static function canViewAny(): bool
     {

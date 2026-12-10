@@ -28,11 +28,27 @@ class PregnancyCheckResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Breeding & Production';
-
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Pregnancy Checks';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Breeding & Production');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Pregnancy Checks');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Pregnancy Check');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Pregnancy Checks');
+    }
 
     public static function canViewAny(): bool
     {
@@ -43,20 +59,20 @@ class PregnancyCheckResource extends Resource
     {
         return $schema->components([
             Select::make('animal_id')
-                ->label('Animal')
+                ->label(__('Animal'))
                 ->options(fn () => Animal::living()->where('gender', 'female')->pluck('tag_no', 'id'))
                 ->live()
                 ->searchable()
                 ->required(),
             Select::make('breeding_record_id')
-                ->label('Breeding Record')
+                ->label(__('Breeding Record'))
                 ->options(fn (Get $get) => $get('animal_id')
                     ? BreedingRecord::where('animal_id', $get('animal_id'))->get()->pluck('date', 'id')
                     : []),
-            DatePicker::make('check_date')->default(now())->required(),
-            Select::make('result')->options(PregnancyCheck::results())->default('pregnant')->required(),
-            TextInput::make('checked_by')->maxLength(120),
-            Textarea::make('notes')->columnSpanFull(),
+            DatePicker::make('check_date')->label(__('Check Date'))->default(now())->required(),
+            Select::make('result')->label(__('Result'))->options(PregnancyCheck::results())->default('pregnant')->required(),
+            TextInput::make('checked_by')->label(__('Checked By'))->maxLength(120),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -64,12 +80,14 @@ class PregnancyCheckResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('check_date')->date()->sortable(),
-                TextColumn::make('animal.tag_no')->label('Animal')->searchable(),
+                TextColumn::make('check_date')->label(__('Check Date'))->date()->sortable(),
+                TextColumn::make('animal.tag_no')->label(__('Animal'))->badge()->color('primary')->searchable(),
                 TextColumn::make('result')
+                    ->label(__('Result'))
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => PregnancyCheck::results()[$state] ?? $state)
                     ->color(fn (string $state): string => $state === 'pregnant' ? 'success' : ($state === 'not_pregnant' ? 'danger' : 'warning')),
-                TextColumn::make('checked_by')->default('-'),
+                TextColumn::make('checked_by')->label(__('Checked By'))->placeholder('-'),
             ])
             ->defaultSort('check_date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

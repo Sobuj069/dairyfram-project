@@ -17,15 +17,24 @@ class AnimalProfitLossReport extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBarSquare;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Reports';
-
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $navigationLabel = 'Animal P&L Report';
-
-    protected static ?string $title = 'Animal Profit & Loss (গরু/ছাগল লাভ-ক্ষতি)';
-
     protected string $view = 'filament.pages.animal-profit-loss-report';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Reports');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Animal P&L Report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('Animal Profit & Loss');
+    }
 
     public ?int $animalTypeId = null;
 

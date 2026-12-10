@@ -33,9 +33,9 @@ class Treatment extends Model
     public static function statuses(): array
     {
         return [
-            'ongoing' => 'Ongoing (চিকিৎসাধীন)',
-            'recovered' => 'Recovered (সুস্থ)',
-            'deceased' => 'Deceased (মৃত)',
+            'ongoing' => __('Ongoing'),
+            'recovered' => __('Recovered'),
+            'deceased' => __('Deceased'),
         ];
     }
 

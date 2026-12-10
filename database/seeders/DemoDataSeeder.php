@@ -162,7 +162,7 @@ class DemoDataSeeder extends Seeder
         ]);
 
         // 4. Health & Vaccines
-        $fmd = Vaccine::create(['name' => 'FMD (খুরা রোগ)', 'animal_type_id' => $cowType->id, 'interval_days' => 180, 'dosage' => '2 ml']);
+        $fmd = Vaccine::create(['name' => 'FMD Vaccine', 'animal_type_id' => $cowType->id, 'interval_days' => 180, 'dosage' => '2 ml']);
         $cow1 = Animal::where('tag_no', 'COW-001')->first();
         $cow2 = Animal::where('tag_no', 'COW-002')->first();
 

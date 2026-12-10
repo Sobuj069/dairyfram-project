@@ -32,6 +32,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -43,11 +44,29 @@ class AnimalResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedIdentification;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Livestock';
-
     protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'tag_no';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Livestock');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Animals');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Animal');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Animals');
+    }
 
     public static function canViewAny(): bool
     {
@@ -57,81 +76,85 @@ class AnimalResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Identity & Classification')
+            Section::make(__('Identity & Classification'))
                 ->columns(3)
                 ->columnSpanFull()
                 ->schema([
                     TextInput::make('tag_no')
-                        ->label('Tag No.')
+                        ->label(__('Tag No.'))
                         ->required()
                         ->unique(ignoreRecord: true)
                         ->maxLength(100)
                         ->placeholder('COW-001'),
-                    TextInput::make('name')->maxLength(255),
+                    TextInput::make('name')->label(__('Name'))->maxLength(255),
                     Select::make('animal_type_id')
-                        ->label('Animal Type')
+                        ->label(__('Animal Type'))
                         ->options(fn () => AnimalType::where('tracking_mode', AnimalType::TRACKING_INDIVIDUAL)->pluck('name', 'id'))
                         ->live()
                         ->required(),
                     Select::make('breed_id')
-                        ->label('Breed (জাত)')
+                        ->label(__('Breed'))
                         ->options(fn (Get $get) => $get('animal_type_id')
                             ? Breed::where('animal_type_id', $get('animal_type_id'))->pluck('name', 'id')
                             : Breed::pluck('name', 'id'))
                         ->searchable()
                         ->preload(),
                     Select::make('gender')
-                        ->options(['female' => 'Female (স্ত্রী)', 'male' => 'Male (পুরুষ)'])
+                        ->label(__('Gender'))
+                        ->options(['female' => __('Female'), 'male' => __('Male')])
                         ->default('female')
                         ->required(),
                     Select::make('category')
+                        ->label(__('Category'))
                         ->options(Animal::categories())
                         ->default('cow')
                         ->required(),
                     Select::make('shed_id')
-                        ->label('Shed (শেড)')
+                        ->label(__('Shed'))
                         ->relationship('shed', 'name')
                         ->searchable()
                         ->preload(),
-                    DatePicker::make('birth_date')->label('Birth Date'),
-                    TextInput::make('color')->maxLength(80),
-                    FileUpload::make('photo')->image()->directory('animals')->columnSpan(1),
+                    DatePicker::make('birth_date')->label(__('Birth Date')),
+                    TextInput::make('color')->label(__('Color'))->maxLength(80),
+                    FileUpload::make('photo')->label(__('Photo'))->image()->directory('animals')->columnSpan(1),
                 ]),
-            Section::make('Origin, Status & Purchase')
+            Section::make(__('Origin, Status & Purchase'))
                 ->columns(3)
                 ->columnSpanFull()
                 ->schema([
                     Select::make('source')
-                        ->options(['purchase' => 'Purchased (ক্রয়)', 'birth' => 'Farm Born (ফার্মে জন্ম)'])
+                        ->label(__('Source'))
+                        ->options(['purchase' => __('Purchased'), 'birth' => __('Farm Born')])
                         ->default('purchase')
                         ->live()
                         ->required(),
                     Select::make('mother_id')
-                        ->label('Mother')
+                        ->label(__('Mother'))
                         ->relationship('mother', 'tag_no')
                         ->searchable()
                         ->preload(),
                     Select::make('father_id')
-                        ->label('Father / Sire')
+                        ->label(__('Father / Sire'))
                         ->relationship('father', 'tag_no')
                         ->searchable()
                         ->preload(),
                     TextInput::make('purchase_price')
-                        ->label('Purchase Price')
+                        ->label(__('Purchase Price'))
                         ->numeric()
                         ->prefix('৳')
                         ->default(0),
-                    DatePicker::make('purchase_date')->label('Purchase Date'),
+                    DatePicker::make('purchase_date')->label(__('Purchase Date')),
                     TextInput::make('initial_weight_kg')
-                        ->label('Initial Weight (kg)')
+                        ->label(__('Initial Weight (kg)'))
                         ->numeric()
                         ->suffix('kg'),
                     Select::make('status')
+                        ->label(__('Status'))
                         ->options(Animal::statuses())
                         ->default(Animal::STATUS_ACTIVE)
                         ->required(),
-                    DatePicker::make('status_date')->default(now()),
-                    Textarea::make('notes')->columnSpanFull(),
+                    DatePicker::make('status_date')->label(__('Status Date'))->default(now()),
+                    Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
                 ]),
         ]);
     }
@@ -139,39 +162,39 @@ class AnimalResource extends Resource
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Animal Profile')
+            Section::make(__('Animal Profile'))
                 ->columns(4)
                 ->columnSpanFull()
                 ->schema([
-                    ImageEntry::make('photo')->circular(),
-                    TextEntry::make('tag_no')->label('Tag No.')->badge()->color('primary'),
-                    TextEntry::make('name')->default('-'),
-                    TextEntry::make('animalType.name')->label('Type'),
-                    TextEntry::make('breed.name')->label('Breed')->default('-'),
-                    TextEntry::make('shed.name')->label('Current Shed')->default('-'),
-                    TextEntry::make('status')->badge(),
+                    ImageEntry::make('photo')->label(__('Photo'))->circular(),
+                    TextEntry::make('tag_no')->label(__('Tag No.'))->badge()->color('primary'),
+                    TextEntry::make('name')->label(__('Name'))->default('-'),
+                    TextEntry::make('animalType.name')->label(__('Type')),
+                    TextEntry::make('breed.name')->label(__('Breed'))->default('-'),
+                    TextEntry::make('shed.name')->label(__('Current Shed'))->default('-'),
+                    TextEntry::make('status')->label(__('Status'))->badge()->formatStateUsing(fn (string $state): string => Animal::statuses()[$state] ?? $state),
                     TextEntry::make('latest_weight')
-                        ->label('Latest Weight')
+                        ->label(__('Latest Weight'))
                         ->state(fn (Animal $record): string => ($w = $record->latestWeightKg()) !== null ? "{$w} kg" : '-'),
                 ]),
-            Section::make('A-to-Z Profit & Loss Summary (লাভ-ক্ষতি)')
+            Section::make(__('Profit & Loss Summary'))
                 ->columns(4)
                 ->columnSpanFull()
                 ->schema([
                     TextEntry::make('total_cost')
-                        ->label('Total Cost (মোট খরচ)')
+                        ->label(__('Total Cost'))
                         ->state(fn (Animal $record): string => '৳ '.number_format($record->totalCost(), 2))
                         ->color('danger'),
                     TextEntry::make('milk_income')
-                        ->label('Milk Income (দুধ আয়)')
+                        ->label(__('Milk Income'))
                         ->state(fn (Animal $record): string => '৳ '.number_format($record->milkIncome(), 2))
                         ->color('info'),
                     TextEntry::make('sale_income')
-                        ->label('Sale Income (বিক্রয় আয়)')
+                        ->label(__('Sale Income'))
                         ->state(fn (Animal $record): string => '৳ '.number_format($record->saleIncome(), 2))
                         ->color('success'),
                     TextEntry::make('net_profit')
-                        ->label('Net Profit / Loss')
+                        ->label(__('Net Profit / Loss'))
                         ->state(fn (Animal $record): string => '৳ '.number_format($record->netProfit(), 2))
                         ->color(fn (Animal $record): string => $record->netProfit() >= 0 ? 'success' : 'danger'),
                 ]),
@@ -182,15 +205,21 @@ class AnimalResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('photo')->circular(),
-                TextColumn::make('tag_no')->label('Tag No.')->searchable()->sortable(),
-                TextColumn::make('name')->searchable()->default('-'),
-                TextColumn::make('animalType.name')->label('Type')->sortable(),
-                TextColumn::make('breed.name')->label('Breed')->default('-'),
-                TextColumn::make('shed.name')->label('Shed')->default('-'),
-                TextColumn::make('category')->badge(),
-                TextColumn::make('status')
+                ImageColumn::make('photo')->label(__('Photo'))->circular(),
+                TextColumn::make('tag_no')->label(__('Tag No.'))->badge()->color('primary')->searchable()->sortable(),
+                TextColumn::make('name')->label(__('Name'))->searchable()->placeholder('-'),
+                TextColumn::make('animalType.name')->label(__('Type'))->badge()->color('info')->sortable(),
+                TextColumn::make('breed.name')->label(__('Breed'))->placeholder('-')->toggleable(),
+                TextColumn::make('shed.name')->label(__('Shed'))->placeholder('-'),
+                TextColumn::make('category')
+                    ->label(__('Category'))
                     ->badge()
+                    ->color('gray')
+                    ->formatStateUsing(fn (string $state): string => Animal::categories()[$state] ?? $state),
+                TextColumn::make('status')
+                    ->label(__('Status'))
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => Animal::statuses()[$state] ?? $state)
                     ->color(fn (string $state): string => match ($state) {
                         Animal::STATUS_LACTATING, Animal::STATUS_ACTIVE => 'success',
                         Animal::STATUS_PREGNANT => 'info',
@@ -198,12 +227,18 @@ class AnimalResource extends Resource
                         Animal::STATUS_DEAD, Animal::STATUS_SLAUGHTERED => 'danger',
                         default => 'gray',
                     }),
-                TextColumn::make('purchase_price')->money('BDT')->sortable(),
+                TextColumn::make('purchase_price')
+                    ->label(__('Purchase Price'))
+                    ->money('BDT')
+                    ->alignEnd()
+                    ->summarize(Sum::make()->money('BDT'))
+                    ->sortable(),
             ])
+            ->defaultSort('tag_no')
             ->filters([
-                SelectFilter::make('animal_type_id')->label('Type')->relationship('animalType', 'name'),
-                SelectFilter::make('shed_id')->label('Shed')->relationship('shed', 'name'),
-                SelectFilter::make('status')->options(Animal::statuses()),
+                SelectFilter::make('animal_type_id')->label(__('Type'))->relationship('animalType', 'name'),
+                SelectFilter::make('shed_id')->label(__('Shed'))->relationship('shed', 'name'),
+                SelectFilter::make('status')->label(__('Status'))->options(Animal::statuses()),
             ])
             ->recordActions([
                 ViewAction::make(),

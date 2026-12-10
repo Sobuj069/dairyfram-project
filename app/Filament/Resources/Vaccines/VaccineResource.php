@@ -26,11 +26,27 @@ class VaccineResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Health';
-
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $navigationLabel = 'Vaccine Templates';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Health');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Vaccine Templates');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Vaccine');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Vaccine Templates');
+    }
 
     public static function canViewAny(): bool
     {
@@ -40,12 +56,12 @@ class VaccineResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')->required()->maxLength(255),
-            Select::make('animal_type_id')->label('Animal Type')->relationship('animalType', 'name'),
-            TextInput::make('interval_days')->label('Repeat Every (Days)')->numeric()->suffix('days'),
-            TextInput::make('dosage')->maxLength(120),
-            Toggle::make('is_active')->default(true),
-            Textarea::make('notes')->columnSpanFull(),
+            TextInput::make('name')->label(__('Name'))->required()->maxLength(255),
+            Select::make('animal_type_id')->label(__('Animal Type'))->relationship('animalType', 'name'),
+            TextInput::make('interval_days')->label(__('Repeat Every (Days)'))->numeric()->suffix(__('days')),
+            TextInput::make('dosage')->label(__('Dosage'))->maxLength(120),
+            Toggle::make('is_active')->label(__('Active'))->default(true),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -53,11 +69,11 @@ class VaccineResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable(),
-                TextColumn::make('animalType.name')->label('Type')->default('All'),
-                TextColumn::make('interval_days')->suffix(' days')->default('-'),
-                TextColumn::make('dosage')->default('-'),
-                IconColumn::make('is_active')->boolean(),
+                TextColumn::make('name')->label(__('Name'))->searchable(),
+                TextColumn::make('animalType.name')->label(__('Type'))->badge()->color('info')->placeholder(__('All')),
+                TextColumn::make('interval_days')->label(__('Interval'))->suffix(' '.__('days'))->placeholder('-')->alignEnd(),
+                TextColumn::make('dosage')->label(__('Dosage'))->placeholder('-'),
+                IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])
             ->recordActions([EditAction::make(), DeleteAction::make()]);
     }

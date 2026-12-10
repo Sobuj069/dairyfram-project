@@ -22,11 +22,29 @@ class AnimalTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Setup';
-
     protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Setup');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Animal Types');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Animal Type');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Animal Types');
+    }
 
     public static function canViewAny(): bool
     {

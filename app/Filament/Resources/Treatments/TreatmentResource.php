@@ -24,6 +24,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -34,11 +35,27 @@ class TreatmentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHeart;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Health';
-
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Treatments (চিকিৎসা)';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Health');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Treatments');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Treatment');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Treatments');
+    }
 
     public static function canViewAny(): bool
     {
@@ -48,48 +65,49 @@ class TreatmentResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Diagnosis & Doctor (চিকিৎসা)')
+            Section::make(__('Diagnosis & Doctor'))
                 ->columns(3)
                 ->columnSpanFull()
                 ->schema([
                     MorphToSelect::make('target')
-                        ->label('Animal / Batch')
+                        ->label(__('Animal / Batch'))
                         ->types([
-                            Type::make(Animal::class)->label('Animal')->titleAttribute('tag_no'),
-                            Type::make(Batch::class)->label('Batch')->titleAttribute('batch_no'),
+                            Type::make(Animal::class)->label(__('Animal'))->titleAttribute('tag_no'),
+                            Type::make(Batch::class)->label(__('Batch'))->titleAttribute('batch_no'),
                         ])
                         ->searchable()
                         ->preload()
                         ->required()
                         ->columnSpanFull(),
-                    DatePicker::make('date')->default(now())->required(),
-                    TextInput::make('disease')->required()->maxLength(255),
-                    TextInput::make('doctor_name')->maxLength(255),
-                    TextInput::make('doctor_fee')->numeric()->prefix('৳')->default(0),
+                    DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+                    TextInput::make('disease')->label(__('Disease'))->required()->maxLength(255),
+                    TextInput::make('doctor_name')->label(__('Doctor Name'))->maxLength(255),
+                    TextInput::make('doctor_fee')->label(__('Doctor Fee'))->numeric()->prefix('৳')->default(0),
                     TextInput::make('withdrawal_days')
-                        ->label('Withdrawal Period (days)')
-                        ->helperText('কতদিন দুধ/মাংস বিক্রি নিষেধ')
+                        ->label(__('Withdrawal Period (Days)'))
+                        ->helperText(__('Days milk/meat cannot be sold'))
                         ->numeric()
                         ->default(0),
-                    DatePicker::make('follow_up_date'),
-                    Select::make('status')->options(Treatment::statuses())->default('ongoing')->required(),
-                    Textarea::make('symptoms')->columnSpan(2),
-                    Textarea::make('notes')->columnSpanFull(),
+                    DatePicker::make('follow_up_date')->label(__('Follow-up Date')),
+                    Select::make('status')->label(__('Status'))->options(Treatment::statuses())->default('ongoing')->required(),
+                    Textarea::make('symptoms')->label(__('Symptoms'))->columnSpan(2),
+                    Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
                 ]),
-            Section::make('Medicines Used (ওষুধ)')
+            Section::make(__('Medicines Used'))
                 ->columnSpanFull()
                 ->schema([
                     Repeater::make('medicines')
+                        ->label(__('Medicines'))
                         ->relationship()
                         ->columns(3)
                         ->schema([
                             Select::make('item_id')
-                                ->label('Medicine')
+                                ->label(__('Medicine'))
                                 ->options(fn () => Item::where('type', Item::TYPE_MEDICINE)->pluck('name', 'id'))
                                 ->searchable()
                                 ->required(),
-                            TextInput::make('qty')->numeric()->minValue(0.001)->required(),
-                            TextInput::make('unit_cost')->label('Unit Cost (0 = Avg Cost)')->numeric()->prefix('৳')->default(0),
+                            TextInput::make('qty')->label(__('Qty'))->numeric()->minValue(0.001)->required(),
+                            TextInput::make('unit_cost')->label(__('Unit Cost (0 = Avg Cost)'))->numeric()->prefix('৳')->default(0),
                         ])
                         ->defaultItems(0),
                 ]),
@@ -100,14 +118,24 @@ class TreatmentResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
                 TextColumn::make('target_id')
-                    ->label('Target')
+                    ->label(__('Target'))
+                    ->badge()
+                    ->color('primary')
                     ->formatStateUsing(fn (Treatment $record): string => $record->target?->display_name ?? '-'),
-                TextColumn::make('disease')->searchable(),
-                TextColumn::make('status')->badge(),
-                TextColumn::make('withdrawal_until')->date()->label('Withdrawal Until')->color('warning')->default('-'),
-                TextColumn::make('total_cost')->money('BDT')->sortable(),
+                TextColumn::make('disease')->label(__('Disease'))->searchable(),
+                TextColumn::make('status')
+                    ->label(__('Status'))
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => Treatment::statuses()[$state] ?? $state)
+                    ->color(fn (string $state): string => match ($state) {
+                        'recovered' => 'success',
+                        'ongoing' => 'warning',
+                        default => 'danger',
+                    }),
+                TextColumn::make('withdrawal_until')->label(__('Withdrawal Until'))->date()->badge()->color('warning')->placeholder('-'),
+                TextColumn::make('total_cost')->label(__('Total Cost'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT'))->sortable(),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

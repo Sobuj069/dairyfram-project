@@ -22,11 +22,29 @@ class ExpenseCategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Setup';
-
     protected static ?int $navigationSort = 5;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Setup');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Expense Categories');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Expense Category');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Expense Categories');
+    }
 
     public static function canViewAny(): bool
     {

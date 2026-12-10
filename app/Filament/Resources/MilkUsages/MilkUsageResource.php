@@ -15,6 +15,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -25,11 +26,27 @@ class MilkUsageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArchiveBox;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Breeding & Production';
-
     protected static ?int $navigationSort = 7;
 
-    protected static ?string $navigationLabel = 'Milk Usage (ব্যবহার/নষ্ট)';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Breeding & Production');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Milk Usage');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Milk Usage');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Milk Usage');
+    }
 
     public static function canViewAny(): bool
     {
@@ -39,10 +56,10 @@ class MilkUsageResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            DatePicker::make('date')->default(now())->required(),
-            Select::make('usage_type')->options(MilkUsage::usageTypes())->default('calf_feeding')->required(),
-            TextInput::make('qty')->label('Litres')->numeric()->suffix('L')->minValue(0.01)->required(),
-            Textarea::make('notes')->columnSpanFull(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            Select::make('usage_type')->label(__('Usage Type'))->options(MilkUsage::usageTypes())->default('calf_feeding')->required(),
+            TextInput::make('qty')->label(__('Litres'))->numeric()->suffix('L')->minValue(0.01)->required(),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -50,12 +67,14 @@ class MilkUsageResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
                 TextColumn::make('usage_type')
+                    ->label(__('Usage Type'))
                     ->badge()
+                    ->color('warning')
                     ->formatStateUsing(fn (string $state): string => MilkUsage::usageTypes()[$state] ?? $state),
-                TextColumn::make('qty')->suffix(' L')->sortable(),
-                TextColumn::make('notes')->limit(40),
+                TextColumn::make('qty')->label(__('Qty'))->suffix(' L')->alignEnd()->summarize(Sum::make()->suffix(' L'))->sortable(),
+                TextColumn::make('notes')->label(__('Notes'))->limit(40)->placeholder('-'),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);

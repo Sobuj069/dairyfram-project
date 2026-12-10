@@ -22,11 +22,29 @@ class AccountResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBanknotes;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Accounts';
-
     protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Accounts');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Accounts');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Account');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Accounts');
+    }
 
     public static function canViewAny(): bool
     {

@@ -16,28 +16,24 @@ class SupplierForm
     {
         return $schema
             ->components([
-                Section::make('Supplier (বিক্রেতা)')
+                Section::make(__('Supplier'))
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
-                        TextInput::make('name')->required()->maxLength(255),
-                        TextInput::make('company')->maxLength(255),
-                        TextInput::make('phone')->tel()->maxLength(30),
-                        TextInput::make('email')->email()->maxLength(255),
-                        Select::make('type')
-                            ->options(Supplier::types())
-                            ->default('other')
-                            ->native(false)
-                            ->required(),
+                        TextInput::make('name')->label(__('Name'))->required()->maxLength(255),
+                        TextInput::make('company')->label(__('Company'))->maxLength(255),
+                        TextInput::make('phone')->label(__('Phone'))->tel()->maxLength(30),
+                        TextInput::make('email')->label(__('Email'))->email()->maxLength(255),
+                        Select::make('type')->label(__('Type'))->options(Supplier::types())->default('other')->native(false)->required(),
                         TextInput::make('opening_balance')
-                            ->label('Opening balance (আগের বাকি)')
-                            ->helperText('সাপ্লায়ার আমাদের কাছে কত টাকা পাবে')
+                            ->label(__('Opening Balance'))
+                            ->helperText(__('Amount payable to this supplier'))
                             ->numeric()
                             ->prefix('৳')
                             ->default(0),
-                        Textarea::make('address')->columnSpanFull(),
-                        Textarea::make('note')->columnSpanFull(),
-                        Toggle::make('is_active')->label('Active')->default(true),
+                        Textarea::make('address')->label(__('Address'))->columnSpanFull(),
+                        Textarea::make('note')->label(__('Notes'))->columnSpanFull(),
+                        Toggle::make('is_active')->label(__('Active'))->default(true),
                     ]),
             ]);
     }

@@ -26,11 +26,11 @@ class Expense extends Model
     public static function allocationTypes(): array
     {
         return [
-            'farm_overhead' => 'Farm Overhead (সব পশুতে ভাগ)',
-            'shed' => 'Specific Shed (নির্দিষ্ট শেড)',
-            'animal_type' => 'Animal Type (নির্দিষ্ট পশুর ধরন)',
-            'animal' => 'Specific Animal (নির্দিষ্ট গরু/ছাগল)',
-            'batch' => 'Specific Batch (নির্দিষ্ট ব্যাচ)',
+            'farm_overhead' => __('Farm Overhead (All Active Livestock)'),
+            'shed' => __('Specific Shed'),
+            'animal_type' => __('Animal Type'),
+            'animal' => __('Specific Animal'),
+            'batch' => __('Specific Batch'),
         ];
     }
 

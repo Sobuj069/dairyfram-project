@@ -39,14 +39,14 @@ class CostEntry extends Model
     public static function costTypes(): array
     {
         return [
-            self::TYPE_PURCHASE => 'Purchase (ক্রয়)',
-            self::TYPE_FEED => 'Feed (খাবার)',
-            self::TYPE_MEDICINE => 'Medicine (ওষুধ)',
-            self::TYPE_VACCINE => 'Vaccine (টিকা)',
-            self::TYPE_BREEDING => 'Breeding (প্রজনন)',
-            self::TYPE_LABOR => 'Labor (শ্রম)',
-            self::TYPE_OVERHEAD => 'Overhead (সাধারণ)',
-            self::TYPE_OTHER => 'Other (অন্যান্য)',
+            self::TYPE_PURCHASE => __('Purchase'),
+            self::TYPE_FEED => __('Feed'),
+            self::TYPE_MEDICINE => __('Medicine'),
+            self::TYPE_VACCINE => __('Vaccine'),
+            self::TYPE_BREEDING => __('Breeding'),
+            self::TYPE_LABOR => __('Labor'),
+            self::TYPE_OVERHEAD => __('Overhead'),
+            self::TYPE_OTHER => __('Other'),
         ];
     }
 

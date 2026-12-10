@@ -18,15 +18,24 @@ class FinancialSummaryReport extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentChartBar;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Reports';
-
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Farm Financial P&L';
-
-    protected static ?string $title = 'Farm Financial Summary & P&L (সামগ্রিক আয়-ব্যয়)';
-
     protected string $view = 'filament.pages.financial-summary-report';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Reports');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Farm Financial P&L');
+    }
+
+    public function getTitle(): string
+    {
+        return __('Farm Financial Summary & P&L');
+    }
 
     public string $from = '';
 

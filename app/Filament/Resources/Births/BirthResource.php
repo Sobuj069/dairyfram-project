@@ -27,11 +27,27 @@ class BirthResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGift;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Breeding & Production';
-
     protected static ?int $navigationSort = 4;
 
-    protected static ?string $navigationLabel = 'Births / Calvings (প্রসব)';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Breeding & Production');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Births / Calvings');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Birth Record');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Births / Calvings');
+    }
 
     public static function canViewAny(): bool
     {
@@ -42,24 +58,24 @@ class BirthResource extends Resource
     {
         return $schema->components([
             Select::make('mother_id')
-                ->label('Mother')
+                ->label(__('Mother'))
                 ->options(fn () => Animal::living()->where('gender', 'female')->pluck('tag_no', 'id'))
                 ->live()
                 ->searchable()
                 ->required(),
             Select::make('breeding_record_id')
-                ->label('Breeding Record')
+                ->label(__('Breeding Record'))
                 ->options(fn (Get $get) => $get('mother_id')
                     ? BreedingRecord::where('animal_id', $get('mother_id'))->pluck('date', 'id')
                     : []),
-            DatePicker::make('birth_date')->default(now())->required(),
-            Select::make('status')->options(['alive' => 'Alive (জীবিত)', 'stillborn' => 'Stillborn (মৃত)'])->default('alive')->required(),
-            TextInput::make('calf_tag_no')->label('Newborn Tag No.')->helperText('খালি রাখলে অটো ট্যাগ হবে'),
-            TextInput::make('calf_name')->label('Newborn Name'),
-            Select::make('calf_gender')->options(['female' => 'Female', 'male' => 'Male'])->default('female')->required(),
-            TextInput::make('birth_weight_kg')->label('Birth Weight (kg)')->numeric(),
-            Select::make('calf_shed_id')->label('Calf Shed')->relationship('calfShed', 'name'),
-            Textarea::make('notes')->columnSpanFull(),
+            DatePicker::make('birth_date')->label(__('Birth Date'))->default(now())->required(),
+            Select::make('status')->label(__('Status'))->options(['alive' => __('Alive'), 'stillborn' => __('Stillborn')])->default('alive')->required(),
+            TextInput::make('calf_tag_no')->label(__('Newborn Tag No.'))->helperText(__('Leave empty to auto-generate')),
+            TextInput::make('calf_name')->label(__('Newborn Name')),
+            Select::make('calf_gender')->label(__('Gender'))->options(['female' => __('Female'), 'male' => __('Male')])->default('female')->required(),
+            TextInput::make('birth_weight_kg')->label(__('Birth Weight (kg)'))->numeric(),
+            Select::make('calf_shed_id')->label(__('Calf Shed'))->relationship('calfShed', 'name'),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -67,12 +83,12 @@ class BirthResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('birth_date')->date()->sortable(),
-                TextColumn::make('mother.tag_no')->label('Mother')->searchable(),
-                TextColumn::make('childAnimal.tag_no')->label('Newborn Tag')->badge()->color('success')->default('-'),
-                TextColumn::make('calf_gender')->label('Gender')->badge(),
-                TextColumn::make('birth_weight_kg')->suffix(' kg')->default('-'),
-                TextColumn::make('status')->badge(),
+                TextColumn::make('birth_date')->label(__('Birth Date'))->date()->sortable(),
+                TextColumn::make('mother.tag_no')->label(__('Mother'))->badge()->color('info')->searchable(),
+                TextColumn::make('childAnimal.tag_no')->label(__('Newborn Tag'))->badge()->color('success')->placeholder('-'),
+                TextColumn::make('calf_gender')->label(__('Gender'))->badge()->formatStateUsing(fn (string $state): string => __(ucfirst($state))),
+                TextColumn::make('birth_weight_kg')->label(__('Weight'))->suffix(' kg')->alignEnd()->placeholder('-'),
+                TextColumn::make('status')->label(__('Status'))->badge()->color(fn (string $state): string => $state === 'alive' ? 'success' : 'danger')->formatStateUsing(fn (string $state): string => __(ucfirst($state))),
             ])
             ->defaultSort('birth_date', 'desc')
             ->recordActions([DeleteAction::make()]);

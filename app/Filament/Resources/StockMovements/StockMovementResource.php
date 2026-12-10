@@ -19,11 +19,27 @@ class StockMovementResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowsRightLeft;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Feed & Inventory';
-
     protected static ?int $navigationSort = 6;
 
-    protected static ?string $navigationLabel = 'Stock Ledger';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Feed & Inventory');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Stock Ledger');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Stock Movement');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Stock Ledger');
+    }
 
     public static function canViewAny(): bool
     {
@@ -39,19 +55,21 @@ class StockMovementResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('item.name')->label('Item')->searchable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('item.name')->label(__('Item'))->searchable(),
                 TextColumn::make('direction')
+                    ->label(__('Direction'))
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => $state === StockMovement::DIRECTION_IN ? __('IN') : __('OUT'))
                     ->color(fn (string $state): string => $state === StockMovement::DIRECTION_IN ? 'success' : 'danger'),
-                TextColumn::make('qty')->numeric(2),
-                TextColumn::make('unit_cost')->money('BDT'),
-                TextColumn::make('total_cost')->money('BDT'),
-                TextColumn::make('notes')->limit(40),
+                TextColumn::make('qty')->label(__('Qty'))->numeric(2)->alignEnd(),
+                TextColumn::make('unit_cost')->label(__('Unit Cost'))->money('BDT')->alignEnd(),
+                TextColumn::make('total_cost')->label(__('Total Cost'))->money('BDT')->alignEnd(),
+                TextColumn::make('notes')->label(__('Notes'))->limit(40),
             ])
             ->filters([
-                SelectFilter::make('direction')->options(['in' => 'IN', 'out' => 'OUT']),
-                SelectFilter::make('item_id')->relationship('item', 'name'),
+                SelectFilter::make('direction')->label(__('Direction'))->options(['in' => __('IN'), 'out' => __('OUT')]),
+                SelectFilter::make('item_id')->label(__('Item'))->relationship('item', 'name'),
             ])
             ->defaultSort('date', 'desc');
     }

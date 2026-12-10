@@ -19,10 +19,10 @@ class MilkUsage extends Model
     public static function usageTypes(): array
     {
         return [
-            'calf_feeding' => 'Calf Feeding (বাছুরকে খাওয়ানো)',
-            'farm_use' => 'Farm / Home Use (নিজের ব্যবহার)',
-            'spoilage' => 'Spoilage (নষ্ট)',
-            'processing' => 'Processing (দই/ঘি তৈরি)',
+            'calf_feeding' => __('Calf Feeding'),
+            'farm_use' => __('Farm / Home Use'),
+            'spoilage' => __('Spoilage'),
+            'processing' => __('Processing'),
         ];
     }
 }

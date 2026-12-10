@@ -14,6 +14,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -24,11 +25,27 @@ class FeedMixLogResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowPathRoundedSquare;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Feed & Inventory';
-
     protected static ?int $navigationSort = 4;
 
-    protected static ?string $navigationLabel = 'Feed Mixing';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Feed & Inventory');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Feed Mixing');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Feed Mix');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Feed Mixing');
+    }
 
     public static function canViewAny(): bool
     {
@@ -38,10 +55,10 @@ class FeedMixLogResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Select::make('feed_formula_id')->label('Formula')->relationship('formula', 'name')->required(),
-            DatePicker::make('date')->default(now())->required(),
-            TextInput::make('total_qty')->label('Mix Quantity (kg)')->numeric()->minValue(0.01)->required(),
-            Textarea::make('notes')->columnSpanFull(),
+            Select::make('feed_formula_id')->label(__('Formula'))->relationship('formula', 'name')->required(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            TextInput::make('total_qty')->label(__('Mix Quantity (kg)'))->numeric()->minValue(0.01)->required(),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -49,11 +66,11 @@ class FeedMixLogResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('formula.name')->label('Formula')->searchable(),
-                TextColumn::make('total_qty')->label('Qty')->numeric(2),
-                TextColumn::make('unit_cost')->label('Cost / Unit')->money('BDT'),
-                TextColumn::make('total_cost')->money('BDT')->sortable(),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('formula.name')->label(__('Formula'))->searchable(),
+                TextColumn::make('total_qty')->label(__('Qty'))->numeric(2)->alignEnd(),
+                TextColumn::make('unit_cost')->label(__('Cost / Unit'))->money('BDT')->alignEnd(),
+                TextColumn::make('total_cost')->label(__('Total Cost'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT'))->sortable(),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([DeleteAction::make()]);

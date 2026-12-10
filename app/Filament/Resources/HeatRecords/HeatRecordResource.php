@@ -26,11 +26,27 @@ class HeatRecordResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFire;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Breeding & Production';
-
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $navigationLabel = 'Heat Logs (হিট)';
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('Breeding & Production');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Heat Logs');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Heat Record');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Heat Logs');
+    }
 
     public static function canViewAny(): bool
     {
@@ -41,13 +57,13 @@ class HeatRecordResource extends Resource
     {
         return $schema->components([
             Select::make('animal_id')
-                ->label('Female Animal')
+                ->label(__('Female Animal'))
                 ->options(fn () => Animal::living()->where('gender', 'female')->pluck('tag_no', 'id'))
                 ->searchable()
                 ->required(),
-            DatePicker::make('date')->default(now())->required(),
-            TextInput::make('symptoms')->maxLength(255)->columnSpanFull(),
-            Textarea::make('notes')->columnSpanFull(),
+            DatePicker::make('date')->label(__('Date'))->default(now())->required(),
+            TextInput::make('symptoms')->label(__('Symptoms'))->maxLength(255)->columnSpanFull(),
+            Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
         ]);
     }
 
@@ -55,10 +71,10 @@ class HeatRecordResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('date')->date()->sortable(),
-                TextColumn::make('animal.tag_no')->label('Tag No.')->searchable(),
-                TextColumn::make('animal.name')->label('Name')->default('-'),
-                TextColumn::make('symptoms')->default('-'),
+                TextColumn::make('date')->label(__('Date'))->date()->sortable(),
+                TextColumn::make('animal.tag_no')->label(__('Tag No.'))->badge()->color('primary')->searchable(),
+                TextColumn::make('animal.name')->label(__('Name'))->placeholder('-'),
+                TextColumn::make('symptoms')->label(__('Symptoms'))->placeholder('-'),
             ])
             ->defaultSort('date', 'desc')
             ->recordActions([EditAction::make(), DeleteAction::make()]);
