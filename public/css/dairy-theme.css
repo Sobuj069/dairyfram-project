@@ -109,15 +109,23 @@ html:not(.dark) .fi-topbar {
 }
 
 .h-brand-badge {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 9px;
-    background: #1d4338;
-    color: #fbfbf8;
+    background: #fbfbf8;
+    border: 1px solid rgba(26, 29, 27, 0.12);
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+}
+
+.h-brand-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .h-brand-text {
@@ -135,8 +143,8 @@ html:not(.dark) .fi-topbar {
 @media (min-width: 64rem) {
     .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .h-brand-badge {
         background: #fbfbf8;
-        color: #1d4338;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        border-color: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
     }
 
     .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .h-brand-text {

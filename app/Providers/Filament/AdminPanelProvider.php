@@ -36,6 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn (): string => __('Dairy Farm'))
             ->brandLogo(fn () => view('filament.hooks.brand-logo'))
             ->brandLogoHeight('2.125rem')
+            ->favicon(asset('images/dairyfarm-logo.png'))
             ->defaultThemeMode(ThemeMode::Light)
             ->darkMode(true)
             ->themeSwitcher(true)
@@ -64,7 +65,7 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=10">'),
+                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=11">'),
             )
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_NAV_START,

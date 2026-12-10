@@ -16,8 +16,12 @@
 </head>
 <body>
     <div class="header">
+        @if(file_exists(public_path('images/dairyfarm-logo.png')))
+            <img src="{{ public_path('images/dairyfarm-logo.png') }}" alt="Logo" style="width:42px;height:42px;float:left;margin-right:10px;border-radius:6px;">
+        @endif
         <div class="title">{{ $farm->farm_name }}</div>
         <div>{{ $farm->address }} {{ $farm->phone ? '| Phone: ' . $farm->phone : '' }}</div>
+        <div style="clear:both;"></div>
     </div>
 
     <table style="border:none;">
