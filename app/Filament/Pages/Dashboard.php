@@ -103,17 +103,18 @@ class Dashboard extends BaseDashboard
         $alertCount = $lowStockItems->count() + $dueVaccinations->count() + $activeWithdrawals->count() + $unpaidSalesCount;
 
         // 6-month Cash Movement bars
+        $locale = app()->getLocale();
         $months = [];
         $maxBar = 1.0;
         for ($i = 5; $i >= 0; $i--) {
-            $m = now()->subMonths($i);
+            $m = now()->subMonths($i)->locale($locale);
             $s = $m->copy()->startOfMonth()->toDateString();
             $e = $m->copy()->endOfMonth()->toDateString();
             $in = $canSeeFinance ? (float) Transaction::where('type', Transaction::TYPE_IN)->whereBetween('date', [$s, $e])->sum('amount') : 0.0;
             $out = $canSeeFinance ? (float) Transaction::where('type', Transaction::TYPE_OUT)->whereBetween('date', [$s, $e])->sum('amount') : 0.0;
             $maxBar = max($maxBar, $in, $out);
             $months[] = [
-                'label' => $m->format('M Y'),
+                'label' => $m->translatedFormat('M Y'),
                 'in' => $in,
                 'out' => $out,
                 'current' => $i === 0,
@@ -125,7 +126,7 @@ class Dashboard extends BaseDashboard
             ? Account::where('is_active', true)->get()->map(fn (Account $a): array => [
                 'name' => $a->name,
                 'type' => Account::types()[$a->type] ?? $a->type,
-                'account_no' => $a->account_no ?: ucfirst($a->type),
+                'account_no' => $a->account_no ?: (Account::types()[$a->type] ?? ucfirst($a->type)),
                 'balance' => $a->currentBalance(),
             ])
             : collect();
@@ -154,14 +155,14 @@ class Dashboard extends BaseDashboard
                     ->limit(6)
                     ->get()
                     ->map(fn (Sale $sale): array => [
-                        'date' => $sale->sale_date->format('M d'),
+                        'date' => $sale->sale_date->locale($locale)->translatedFormat('M d'),
                         'ref' => $sale->invoice_no,
                         'party' => $sale->customer?->name ?? __('Walk-in Customer'),
                         'category' => Sale::categories()[$sale->sale_category] ?? $sale->sale_category,
                         'amount' => $sale->due_amount,
                         'is_in' => true,
                         'flagged' => true,
-                        'status' => strtoupper($sale->payment_status),
+                        'status' => __(ucfirst($sale->payment_status)),
                     ]);
             } else {
                 $txQuery = Transaction::with('account')->orderByDesc('date')->orderByDesc('id');
@@ -169,7 +170,7 @@ class Dashboard extends BaseDashboard
                     $txQuery->where('type', Transaction::TYPE_IN);
                 }
                 $ledgerRows = $txQuery->limit(6)->get()->map(fn (Transaction $tx): array => [
-                    'date' => $tx->date->format('M d'),
+                    'date' => $tx->date->locale($locale)->translatedFormat('M d'),
                     'ref' => $tx->account?->name ?? '-',
                     'party' => $tx->description,
                     'category' => __(ucfirst(str_replace('_', ' ', $tx->category))),

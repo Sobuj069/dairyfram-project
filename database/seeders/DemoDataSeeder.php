@@ -47,6 +47,8 @@ class DemoDataSeeder extends Seeder
 
         $cash = Account::where('type', 'cash')->first();
         $bkash = Account::where('type', 'mobile_banking')->first();
+        $cash?->update(['opening_balance' => 650000]);
+        $bkash?->update(['opening_balance' => 100000]);
         $kg = Unit::where('short_name', 'kg')->first();
         $btl = Unit::where('short_name', 'btl')->first();
 

@@ -205,11 +205,11 @@ class AnimalResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('photo')->label(__('Photo'))->circular(),
+                ImageColumn::make('photo')->label(__('Photo'))->circular()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('tag_no')->label(__('Tag No.'))->badge()->color('primary')->searchable()->sortable(),
                 TextColumn::make('name')->label(__('Name'))->searchable()->placeholder('-'),
                 TextColumn::make('animalType.name')->label(__('Type'))->badge()->color('info')->sortable(),
-                TextColumn::make('breed.name')->label(__('Breed'))->placeholder('-')->toggleable(),
+                TextColumn::make('breed.name')->label(__('Breed'))->placeholder('-')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('shed.name')->label(__('Shed'))->placeholder('-'),
                 TextColumn::make('category')
                     ->label(__('Category'))

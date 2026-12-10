@@ -13,6 +13,7 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -37,17 +38,31 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode(true)
             ->themeSwitcher(true)
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => [
+                    50 => '#f1f6f3',
+                    100 => '#e6efea',
+                    200 => '#c7d8d0',
+                    300 => '#9fbcb1',
+                    400 => '#5b8a7a',
+                    500 => '#285446',
+                    600 => '#1d4338',
+                    700 => '#16332c',
+                    800 => '#132d27',
+                    900 => '#0f2722',
+                    950 => '#081411',
+                ],
                 'info' => Color::Sky,
                 'success' => Color::Green,
                 'warning' => Color::Amber,
                 'danger' => Color::Rose,
                 'gray' => Color::Slate,
             ])
+            ->sidebarWidth('16.25rem')
+            ->maxContentWidth(Width::Full)
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=3">'),
+                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=7">'),
             )
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_NAV_START,
