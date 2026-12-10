@@ -4,6 +4,11 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Number;
+
+if (! extension_loaded('intl') && ! class_exists(Number::class, false)) {
+    require_once __DIR__.'/number-fallback.php';
+}
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
