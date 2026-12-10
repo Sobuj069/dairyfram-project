@@ -77,26 +77,51 @@ html:not(.dark) .fi-topbar {
         z-index: 2;
         background: #1f443a !important;
         color: #eef3f0 !important;
-        padding-inline: 14px !important;
+        padding-inline: 16px 12px !important;
         margin-inline-end: 20px !important;
         border-right: 1px solid rgba(238, 243, 240, 0.10) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
         flex-shrink: 0;
+    }
+
+    .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .fi-topbar-collapse-sidebar-btn-ctn {
+        order: 2;
+        margin-inline-start: auto;
+        width: auto !important;
+    }
+
+    .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start > a,
+    .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start > .fi-logo {
+        order: 1;
+        margin-inline-start: 0 !important;
     }
 
     .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .fi-logo,
     .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start a {
         color: #eef3f0 !important;
         font-weight: 600 !important;
-        margin-inline-start: 6px !important;
+        margin-inline-start: 0 !important;
     }
 
-    .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .fi-icon-btn,
+    .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .fi-icon-btn {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(238, 243, 240, 0.14) !important;
+        color: rgba(238, 243, 240, 0.85) !important;
+    }
+
     .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .fi-icon-btn svg {
-        color: rgba(238, 243, 240, 0.80) !important;
+        width: 16px !important;
+        height: 16px !important;
+        color: rgba(238, 243, 240, 0.85) !important;
     }
 
     .fi-body:has(#fi-main-sidebar.fi-sidebar-open) .fi-topbar-start .fi-icon-btn:hover {
-        background: rgba(255, 255, 255, 0.10) !important;
+        background: rgba(255, 255, 255, 0.16) !important;
         color: #ffffff !important;
     }
 }
@@ -161,8 +186,8 @@ html:not(.dark) .fi-topbar {
 }
 
 #fi-main-sidebar .fi-sidebar-nav {
-    padding-top: 14px !important;
-    padding-bottom: 12px !important;
+    padding-top: 6px !important;
+    padding-bottom: 10px !important;
     scrollbar-width: thin;
     scrollbar-color: rgba(238, 243, 240, 0.22) transparent;
 }
@@ -205,7 +230,7 @@ html:not(.dark) .fi-topbar {
 
 #fi-main-sidebar .fi-sidebar-item-btn {
     border-radius: 10px !important;
-    margin-inline: 4px;
+    margin-inline: 0;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -254,23 +279,30 @@ html:not(.dark) .fi-topbar {
 
 /* Sidebar Farm Card & Month Footer Card */
 .h-org-card {
-    margin: 0 12px 14px;
-    padding: 11px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.07);
+    margin: 0 0 10px 0;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(238, 243, 240, 0.14);
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.h-org-card:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(238, 243, 240, 0.26);
 }
 
 .h-org-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #eef3f0;
-    font-size: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(251, 251, 248, 0.15);
+    color: #fbfbf8;
+    font-size: 11.5px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -284,8 +316,9 @@ html:not(.dark) .fi-topbar {
 }
 
 .h-org-title {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
+    line-height: 1.25;
     color: #eef3f0;
     white-space: nowrap;
     overflow: hidden;
@@ -293,16 +326,32 @@ html:not(.dark) .fi-topbar {
 }
 
 .h-org-sub {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     font-size: 11px;
-    color: rgba(238, 243, 240, 0.65);
+    color: rgba(238, 243, 240, 0.72);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+}
+
+.h-org-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #34d399;
+    flex-shrink: 0;
+}
+
+.h-org-chevron {
+    color: rgba(238, 243, 240, 0.55);
+    display: inline-flex;
+    flex-shrink: 0;
 }
 
 .h-close-card-wrap {
-    border-top: 1px solid rgba(238, 243, 240, 0.12);
-    padding: 10px 12px 12px;
+    border-top: 1px solid rgba(238, 243, 240, 0.10);
+    padding: 10px 16px 12px;
 }
 
 .h-close-card {
@@ -403,6 +452,117 @@ html:not(.dark) .fi-topbar {
     background: var(--h-pine-800);
     color: #ffffff !important;
     font-weight: 600;
+}
+
+.h-topbar-farm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 10px;
+    background: var(--h-tint);
+    border: 1px solid var(--h-line);
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.h-topbar-farm-pill:hover {
+    background: var(--h-pine-50);
+    border-color: var(--h-pine-200);
+}
+
+.dark .h-topbar-farm-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.h-topbar-farm-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--h-pine-800);
+    color: #fbfbf8;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.h-topbar-farm-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.h-topbar-farm-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--h-ink);
+    white-space: nowrap;
+}
+
+.dark .h-topbar-farm-name {
+    color: #f3f4f6;
+}
+
+.h-topbar-farm-sub {
+    font-size: 10.5px;
+    color: var(--h-ink-3);
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .h-topbar-farm-pill {
+        display: none;
+    }
+}
+
+.h-menu-farm-card {
+    margin: 4px 8px 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--h-pine-50);
+    border: 1px solid var(--h-pine-200);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+}
+
+.dark .h-menu-farm-card {
+    background: rgba(6, 78, 59, 0.25);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.h-menu-farm-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.h-menu-farm-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--h-ink);
+}
+
+.dark .h-menu-farm-name {
+    color: #f3f4f6;
+}
+
+.h-menu-farm-sub {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--h-ink-2);
+}
+
+.dark .h-menu-farm-sub {
+    color: #d1d5db;
 }
 
 /* ---------- Filament Built-in Tables, Sections & Buttons ---------- */

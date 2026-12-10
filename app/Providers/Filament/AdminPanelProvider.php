@@ -65,11 +65,7 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=11">'),
-            )
-            ->renderHook(
-                PanelsRenderHook::SIDEBAR_NAV_START,
-                fn () => view('filament.hooks.sidebar-brand-card'),
+                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=14">'),
             )
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_FOOTER,
@@ -78,6 +74,10 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
                 fn () => view('filament.hooks.locale-switcher'),
+            )
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_PROFILE_AFTER,
+                fn () => view('filament.hooks.user-menu-farm-card'),
             )
             ->navigationGroups([
                 NavigationGroup::make(fn (): string => __('Livestock')),

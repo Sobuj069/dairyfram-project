@@ -64,8 +64,8 @@
                     <div class="h-kpi-val">{{ number_format($totalHead) }}</div>
                 </div>
                 <div class="h-kpi-foot">
-                    <span class="h-pos">{{ $d['livingAnimals'] }} {{ __('Cow') }}/{{ __('Goat') }} · {{ number_format($d['runningBirds']) }} {{ __('Poultry') }}</span>
-                    <svg width="80" height="26" viewBox="0 0 120 32" style="flex-shrink:0">
+                    <span class="h-pos" style="font-size:12px;white-space:nowrap">{{ $d['livingAnimals'] }} {{ __('Animals') }} · {{ number_format($d['runningBirds']) }} {{ __('Poultry') }}</span>
+                    <svg width="74" height="24" viewBox="0 0 120 32" style="flex-shrink:0">
                         <polyline fill="none" stroke="#285446" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="{{ $poly }}" />
                     </svg>
                 </div>
