@@ -43,7 +43,7 @@ class FarmStatsOverview extends StatsOverviewWidget
             $net = $monthIn - $monthOut;
 
             $stats[] = Stat::make(__('This Month Net Cashflow'), '৳ '.number_format($net, 0))
-                ->description(__('In').': ৳'.number_format($monthIn, 0).' | '.__('Out').': ৳'.number_format($monthOut, 0))
+                ->description(__('IN').': ৳'.number_format($monthIn, 0).' | '.__('OUT').': ৳'.number_format($monthOut, 0))
                 ->color($net >= 0 ? 'success' : 'danger');
         }
 

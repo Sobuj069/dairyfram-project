@@ -1,99 +1,239 @@
-/* Colorful Dairy Farm Admin Theme (Light & Dark compatible) */
+/* Hollis-Inspired Pine & Alabaster Design System (Light + Dark Safe) */
 
-/* Topbar & Sidebar polish */
-.fi-topbar {
-    border-bottom: 2px solid rgba(16, 185, 129, 0.25) !important;
+:root {
+    --h-page: #e7e7e3;
+    --h-canvas: #f4f4f1;
+    --h-card: #fdfdfb;
+    --h-tint: #f6f6f3;
+    --h-line: rgba(26, 29, 27, 0.09);
+    --h-line-2: rgba(26, 29, 27, 0.14);
+    --h-pine-950: #0f2722;
+    --h-pine-900: #16332c;
+    --h-pine-800: #1d4338;
+    --h-pine-700: #285446;
+    --h-pine-500: #5b8a7a;
+    --h-pine-300: #9fbcb1;
+    --h-pine-200: #c7d8d0;
+    --h-pine-50: #f1f6f3;
+    --h-ink: #1a1d1b;
+    --h-ink-2: #4b514d;
+    --h-ink-3: #7b817d;
+    --h-pos: #2c7a4b;
+    --h-danger: #bf3b2b;
+    --h-danger-tint: #fbefec;
+    --h-danger-line: #f1cfc8;
+    --h-out: #d8dad6;
+}
+
+/* Main Alabaster Canvas */
+html:not(.dark) body.fi-body {
+    background-color: var(--h-canvas) !important;
+    color: var(--h-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Deep Pine Sidebar */
+aside.fi-sidebar {
+    background: linear-gradient(180deg, #1f443a 0%, #173630 55%, #132d27 100%) !important;
+    border-right: 1px solid rgba(238, 243, 240, 0.08) !important;
 }
 
 .fi-sidebar-header {
-    background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(238, 243, 240, 0.10) !important;
+    padding-top: 1.1rem !important;
+    padding-bottom: 1rem !important;
 }
 
-.fi-sidebar-header .fi-logo {
-    color: #ffffff !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.01em;
+.fi-sidebar-header .fi-logo,
+.fi-sidebar-header a {
+    color: #eef3f0 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em;
 }
 
-/* Active sidebar item gradient highlight */
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(14, 165, 233, 0.10) 100%) !important;
-    border-left: 3px solid #059669 !important;
-}
-
-.fi-sidebar-group-label {
-    color: #059669 !important;
-    font-weight: 700 !important;
-    font-size: 0.72rem !important;
-    letter-spacing: 0.06em !important;
+/* Sidebar Group Labels */
+aside.fi-sidebar .fi-sidebar-group-label {
+    color: rgba(238, 243, 240, 0.48) !important;
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.11em !important;
     text-transform: uppercase !important;
 }
 
-.dark .fi-sidebar-group-label {
-    color: #34d399 !important;
+aside.fi-sidebar .fi-sidebar-group-btn,
+aside.fi-sidebar .fi-sidebar-group-collapse-btn {
+    color: rgba(238, 243, 240, 0.55) !important;
 }
 
-/* Vibrant Table Formatting */
+/* Sidebar Items */
+aside.fi-sidebar .fi-sidebar-item-btn {
+    border-radius: 10px !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn {
+    color: rgba(238, 243, 240, 0.74) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: rgba(238, 243, 240, 0.62) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: rgba(238, 243, 240, 0.78) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover .fi-sidebar-item-icon {
+    color: #eef3f0 !important;
+}
+
+/* Active Sidebar Pill (#fbfbf8) */
+aside.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: #fbfbf8 !important;
+    box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.45) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: #1a1d1b !important;
+    font-weight: 600 !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #1d4338 !important;
+}
+
+/* Topbar */
+html:not(.dark) .fi-topbar {
+    background-color: var(--h-card) !important;
+    border-bottom: 1px solid var(--h-line) !important;
+    box-shadow: none !important;
+}
+
+/* Cards, Sections & Widgets */
+html:not(.dark) .fi-section,
+html:not(.dark) .fi-wi-stats-overview-stat,
+html:not(.dark) .fi-ta-ctn {
+    background-color: var(--h-card) !important;
+    border: 1px solid var(--h-line) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 1px 2px rgba(22, 40, 34, 0.04), 0 8px 24px -16px rgba(22, 40, 34, 0.14) !important;
+}
+
+/* Table Formatting */
 .fi-ta-ctn {
-    border-radius: 0.85rem !important;
-    border: 1px solid rgba(16, 185, 129, 0.22) !important;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
     overflow: hidden;
 }
 
-.fi-ta-header-ctn {
-    background: linear-gradient(90deg, rgba(236, 253, 245, 0.85) 0%, rgba(240, 249, 255, 0.85) 100%) !important;
-    border-bottom: 1px solid rgba(16, 185, 129, 0.18) !important;
+html:not(.dark) .fi-ta-header-ctn {
+    background-color: var(--h-card) !important;
+    border-bottom: 1px solid var(--h-line) !important;
 }
 
-.dark .fi-ta-header-ctn {
-    background: linear-gradient(90deg, rgba(6, 78, 59, 0.35) 0%, rgba(12, 74, 110, 0.35) 100%) !important;
+html:not(.dark) .fi-ta-table thead tr {
+    background-color: var(--h-tint) !important;
+    border-top: 1px solid var(--h-line);
+    border-bottom: 1px solid var(--h-line);
 }
 
-.fi-ta-table thead tr {
-    background: #ecfdf5 !important;
-}
-
-.dark .fi-ta-table thead tr {
-    background: rgba(6, 78, 59, 0.45) !important;
-}
-
-.fi-ta-header-cell-label {
-    color: #065f46 !important;
-    font-weight: 700 !important;
-    font-size: 0.75rem !important;
+html:not(.dark) .fi-ta-header-cell-label {
+    color: var(--h-ink-3) !important;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+    font-size: 0.70rem !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.04em !important;
+    letter-spacing: 0.10em !important;
 }
 
-.dark .fi-ta-header-cell-label {
-    color: #6ee7b7 !important;
+.fi-ta-cell {
+    font-variant-numeric: tabular-nums;
 }
 
-.fi-ta-row:hover td {
-    background-color: rgba(16, 185, 129, 0.06) !important;
+html:not(.dark) .fi-ta-row:hover td {
+    background-color: var(--h-tint) !important;
 }
 
-/* Colorful Stats Overview Cards */
-.fi-wi-stats-overview-stat {
-    border-top: 3px solid #10b981 !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+/* Primary Buttons (#1d4338) */
+.fi-btn-color-primary {
+    background-color: var(--h-pine-800) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -8px rgba(22, 51, 44, 0.55) !important;
 }
 
-.fi-wi-stats-overview-stat:nth-child(2) {
-    border-top-color: #f59e0b !important;
+.fi-btn-color-primary:hover {
+    background-color: var(--h-pine-900) !important;
 }
 
-.fi-wi-stats-overview-stat:nth-child(3) {
-    border-top-color: #0ea5e9 !important;
+/* Custom Hollis Dashboard Components */
+.hollis-card {
+    background-color: var(--h-card);
+    border: 1px solid var(--h-line);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(22, 40, 34, 0.04), 0 8px 24px -16px rgba(22, 40, 34, 0.14);
 }
 
-.fi-wi-stats-overview-stat:nth-child(4) {
-    border-top-color: #8b5cf6 !important;
+.dark .hollis-card {
+    background-color: rgb(17 24 39);
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Section cards */
-.fi-section {
-    border-top: 2px solid rgba(16, 185, 129, 0.35) !important;
+.hollis-kpi-alert {
+    position: relative;
+    overflow: hidden;
+}
+
+.hollis-kpi-alert::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: var(--h-danger);
+}
+
+.hollis-mono-label {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--h-ink-3);
+}
+
+.hollis-kpi-val {
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+}
+
+.hollis-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.hollis-table-head {
+    background-color: var(--h-tint);
+    border-top: 1px solid var(--h-line);
+    border-bottom: 1px solid var(--h-line);
+}
+
+.dark .hollis-table-head {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.hollis-row-flag {
+    background-color: var(--h-danger-tint);
+    box-shadow: inset 3px 0 0 var(--h-danger);
+}
+
+.dark .hollis-row-flag {
+    background-color: rgba(191, 59, 43, 0.15);
 }

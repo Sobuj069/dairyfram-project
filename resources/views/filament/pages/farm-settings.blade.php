@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <form wire:submit="save" class="max-w-3xl space-y-4 rounded-xl border border-emerald-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-gray-900">
+    <form wire:submit="save" class="hollis-card max-w-3xl space-y-4 p-6">
         <div class="grid gap-4 sm:grid-cols-2">
             <div>
                 <label class="block text-sm font-medium">{{ __('Farm Name') }}</label>
@@ -30,7 +30,7 @@
             <label class="block text-sm font-medium">{{ __('Address') }}</label>
             <textarea wire:model="address" rows="2" class="mt-1 w-full rounded-lg border-gray-300 text-sm dark:border-white/10 dark:bg-gray-800"></textarea>
         </div>
-        <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500">
+        <button type="submit" class="rounded-[10px] bg-[#1d4338] px-4 py-2 text-xs font-medium text-[#f6f8f6] shadow-sm hover:bg-[#16332c]">
             {{ __('Save Settings') }}
         </button>
     </form>
