@@ -68,7 +68,7 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): HtmlString => new HtmlString(
-                    '<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=16">'
+                    '<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=17">'
                     .'<link rel="manifest" href="'.asset('manifest.webmanifest').'">'
                     .'<meta name="theme-color" content="#285446">'
                     .'<meta name="mobile-web-app-capable" content="yes">'

@@ -145,4 +145,24 @@ class AdminPanelTest extends TestCase
         $this->assertSame(0, Customer::count());
         $this->assertTrue($this->admin()->hasRole('admin'));
     }
+
+    public function test_topbar_theme_toggle_and_sidebar_logout_render_safely(): void
+    {
+        $response = $this->actingAs($this->admin())->get('/admin')->assertOk();
+
+        // Topbar uses the standalone toggle (never calls window.close()) and keeps user menu + sidebar logout accessible.
+        $response->assertSee('h-theme-toggle-btn');
+        $response->assertSee('fi-user-menu-trigger');
+        $response->assertSee('h-sidebar-logout-btn');
+        $response->assertSee(route('filament.admin.auth.logout'), false);
+
+        $html = $response->getContent();
+        $controlsPos = strpos($html, 'h-topbar-controls');
+        $userMenuPos = strpos($html, 'fi-user-menu');
+        $this->assertNotFalse($controlsPos);
+        $this->assertNotFalse($userMenuPos);
+
+        $controlsSegment = substr($html, $controlsPos, $userMenuPos - $controlsPos);
+        $this->assertStringNotContainsString('close()', $controlsSegment);
+    }
 }

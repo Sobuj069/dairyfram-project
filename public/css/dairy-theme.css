@@ -411,12 +411,98 @@ html:not(.dark) .fi-topbar {
     background: #e0705f;
 }
 
+.h-sidebar-user-row {
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(238, 243, 240, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.h-sidebar-user-meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.h-sidebar-user-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #eef3f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.h-sidebar-user-email {
+    font-size: 10.5px;
+    color: rgba(238, 243, 240, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.h-sidebar-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(191, 59, 43, 0.88);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.h-sidebar-logout-btn:hover {
+    background: #bf3b2b;
+}
+
 /* ---------- Topbar Theme & Locale Controls ---------- */
 .h-topbar-controls {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-inline-end: 8px;
+    gap: 8px;
+    margin-inline-end: 6px;
+}
+
+.h-theme-toggle-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--h-tint);
+    border: 1px solid var(--h-line);
+    color: var(--h-ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.h-theme-toggle-btn:hover {
+    background: var(--h-pine-50);
+    color: var(--h-pine-800);
+}
+
+.dark .h-theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #e5e7eb;
+}
+
+.dark .h-theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
 }
 
 .h-locale-group {
@@ -514,8 +600,37 @@ html:not(.dark) .fi-topbar {
 }
 
 @media (max-width: 1024px) {
+    .h-topbar-farm-wrap,
     .h-topbar-farm-pill {
-        display: none;
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .fi-topbar {
+        padding-inline: 10px !important;
+        gap: 6px !important;
+    }
+
+    .fi-topbar-end {
+        gap: 6px !important;
+        margin-inline-start: auto !important;
+        flex-shrink: 0 !important;
+    }
+
+    .h-topbar-controls {
+        gap: 6px !important;
+        margin-inline-end: 2px !important;
+    }
+
+    .h-locale-btn {
+        padding: 4px 7px !important;
+        font-size: 11px !important;
+    }
+
+    .fi-user-menu,
+    .fi-user-menu-trigger {
+        flex-shrink: 0 !important;
     }
 }
 
