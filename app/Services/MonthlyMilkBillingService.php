@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\FarmSetting;
 use App\Models\MilkDelivery;
 use App\Models\Sale;
 use Illuminate\Support\Carbon;
@@ -52,7 +53,8 @@ class MonthlyMilkBillingService
         int $year,
         float $discount = 0.0,
         float $paidAmount = 0.0,
-        ?int $accountId = null
+        ?int $accountId = null,
+        ?bool $sendSms = null
     ): ?Sale {
         return DB::transaction(function () use ($customerId, $month, $year, $discount, $paidAmount, $accountId): ?Sale {
             $deliveries = MilkDelivery::query()
@@ -104,14 +106,22 @@ class MonthlyMilkBillingService
                 ->whereIn('id', $deliveries->pluck('id'))
                 ->update(['sale_id' => $sale->id]);
 
-            return $sale->fresh(['customer', 'items']);
+            $freshSale = $sale->fresh(['customer', 'items']);
+            $settings = FarmSetting::current();
+            $shouldSendSms = $sendSms ?? ($settings->sms_enabled && $settings->sms_send_on_milk_bill);
+
+            if ($shouldSendSms && $freshSale !== null) {
+                app(SmsService::class)->sendMonthlyMilkBillSms($freshSale);
+            }
+
+            return $freshSale;
         });
     }
 
     /**
      * Generate unpaid monthly milk invoices for all buyers with unbilled deliveries.
      */
-    public function generateAllMonthlyBills(int $month, int $year): int
+    public function generateAllMonthlyBills(int $month, int $year, ?bool $sendSms = null): int
     {
         $customerIds = MilkDelivery::query()
             ->whereNull('sale_id')
@@ -122,7 +132,7 @@ class MonthlyMilkBillingService
 
         $created = 0;
         foreach ($customerIds as $customerId) {
-            if ($this->generateMonthlyBill((int) $customerId, $month, $year) !== null) {
+            if ($this->generateMonthlyBill((int) $customerId, $month, $year, sendSms: $sendSms) !== null) {
                 $created++;
             }
         }

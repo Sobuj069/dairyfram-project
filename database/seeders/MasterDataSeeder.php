@@ -6,6 +6,7 @@ use App\Models\Account;
 use App\Models\AnimalType;
 use App\Models\Breed;
 use App\Models\ExpenseCategory;
+use App\Models\Farm;
 use App\Models\Shed;
 use App\Models\Unit;
 use Illuminate\Database\Seeder;
@@ -14,6 +15,14 @@ class MasterDataSeeder extends Seeder
 {
     public function run(): void
     {
+        Farm::firstOrCreate(['code' => 'FARM-01'], [
+            'name' => 'Dairy Farm',
+            'currency_symbol' => '৳',
+            'default_milk_price' => 70,
+            'default_egg_price' => 12,
+            'is_active' => true,
+        ]);
+
         $types = [
             ['name' => 'Cow', 'name_bn' => 'গরু', 'tracking_mode' => 'individual', 'gestation_days' => 283, 'produces_milk' => true, 'produces_eggs' => false,
                 'breeds' => ['Local (Deshi)', 'Holstein Friesian', 'Sahiwal', 'Red Chittagong', 'Jersey', 'Brahman', 'Pabna']],

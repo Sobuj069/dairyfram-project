@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Account extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = ['name', 'type', 'account_no', 'bank_name', 'opening_balance', 'is_active'];
 
     protected function casts(): array

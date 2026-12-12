@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class CostEntry extends Model
 {
+    use BelongsToFarm;
+
     public const TYPE_PURCHASE = 'purchase';
 
     public const TYPE_FEED = 'feed';

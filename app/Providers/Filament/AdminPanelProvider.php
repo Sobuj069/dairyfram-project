@@ -67,7 +67,15 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=16">'),
+                fn (): HtmlString => new HtmlString(
+                    '<link rel="stylesheet" href="'.asset('css/dairy-theme.css').'?v=16">'
+                    .'<link rel="manifest" href="'.asset('manifest.webmanifest').'">'
+                    .'<meta name="theme-color" content="#285446">'
+                    .'<meta name="mobile-web-app-capable" content="yes">'
+                    .'<meta name="apple-mobile-web-app-capable" content="yes">'
+                    .'<link rel="apple-touch-icon" href="'.asset('images/dairyfarm-logo.png').'">'
+                    ."<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}</script>"
+                ),
             )
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_FOOTER,

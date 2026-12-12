@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Supplier extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'name', 'company', 'phone', 'email', 'address', 'type',
         'opening_balance', 'note', 'is_active',

@@ -9,6 +9,8 @@ class FarmSetting extends Model
     protected $fillable = [
         'farm_name', 'tagline', 'phone', 'email', 'address',
         'currency_symbol', 'default_milk_price', 'default_egg_price', 'locale',
+        'sms_enabled', 'sms_driver', 'sms_api_url', 'sms_api_key',
+        'sms_sender_id', 'sms_send_on_milk_bill', 'sms_send_on_reminders',
     ];
 
     protected function casts(): array
@@ -16,6 +18,9 @@ class FarmSetting extends Model
         return [
             'default_milk_price' => 'decimal:2',
             'default_egg_price' => 'decimal:2',
+            'sms_enabled' => 'boolean',
+            'sms_send_on_milk_bill' => 'boolean',
+            'sms_send_on_reminders' => 'boolean',
         ];
     }
 

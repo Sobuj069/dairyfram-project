@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EggRecord extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'batch_id', 'date', 'good_qty', 'broken_qty', 'total_qty', 'estimated_rate', 'notes',
     ];

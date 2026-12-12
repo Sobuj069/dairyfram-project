@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MilkRecord extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'animal_id', 'date', 'morning_qty', 'evening_qty', 'total_qty',
         'fat_percent', 'estimated_rate', 'notes',

@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Death extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = ['target_type', 'target_id', 'date', 'qty', 'cause', 'notes'];
 
     protected function casts(): array

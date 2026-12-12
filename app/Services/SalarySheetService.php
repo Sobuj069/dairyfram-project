@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\SalaryPayment;
 use App\Models\SalarySheet;
 use App\Models\SalarySheetItem;
+use App\Support\FarmContext;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -18,8 +19,10 @@ class SalarySheetService
     public function generateDraft(int $month, int $year, ?string $notes = null): SalarySheet
     {
         return DB::transaction(function () use ($month, $year, $notes): SalarySheet {
+            $farmId = FarmContext::currentIdForCreate();
+
             $sheet = SalarySheet::firstOrCreate(
-                ['month' => $month, 'year' => $year],
+                ['farm_id' => $farmId, 'month' => $month, 'year' => $year],
                 [
                     'generated_date' => now()->toDateString(),
                     'status' => SalarySheet::STATUS_DRAFT,

@@ -38,15 +38,15 @@ class AdminPanelTest extends TestCase
 
         $resourceSlugs = [
             'animal-types', 'breeds', 'sheds', 'units', 'expense-categories',
-            'suppliers', 'customers', 'accounts', 'users',
+            'suppliers', 'customers', 'accounts', 'users', 'farms',
             'animals', 'batches', 'animal-purchases',
             'items', 'purchases', 'feed-formulas', 'feed-mix-logs', 'feed-consumptions', 'stock-movements', 'cost-entries',
             'vaccines', 'vaccinations', 'treatments', 'deaths',
             'heat-records', 'breeding-records', 'pregnancy-checks', 'births',
             'milk-records', 'milk-usages', 'egg-records',
-            'sales', 'payments', 'expenses', 'transactions', 'capital-entries', 'loans',
+            'sales', 'payments', 'expenses', 'transactions', 'capital-entries', 'loans', 'qurbani-animals',
             'employees', 'attendances', 'employee-advances', 'salary-payments',
-            'activity-logs',
+            'activity-logs', 'sms-logs',
         ];
 
         foreach ($resourceSlugs as $slug) {
@@ -55,6 +55,8 @@ class AdminPanelTest extends TestCase
 
         $customPages = [
             'quick-milk-entry',
+            'worker-quick-entry',
+            'qr-tag-scanner',
             'daily-milk-billing',
             'salary-sheets-page',
             'animal-profit-loss-report',
@@ -79,7 +81,10 @@ class AdminPanelTest extends TestCase
         $worker->assignRole('worker');
 
         $this->actingAs($worker)->get('/admin/users')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/farms')->assertForbidden();
         $this->actingAs($worker)->get('/admin/sales')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/qurbani-animals')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/sms-logs')->assertForbidden();
         $this->actingAs($worker)->get('/admin/daily-milk-billing')->assertForbidden();
         $this->actingAs($worker)->get('/admin/salary-sheets-page')->assertForbidden();
         $this->actingAs($worker)->get('/admin/loans')->assertForbidden();
@@ -90,6 +95,8 @@ class AdminPanelTest extends TestCase
         $this->actingAs($worker)->get('/admin/farm-settings-page')->assertForbidden();
         $this->actingAs($worker)->get('/admin/animals')->assertOk();
         $this->actingAs($worker)->get('/admin/quick-milk-entry')->assertOk();
+        $this->actingAs($worker)->get('/admin/worker-quick-entry')->assertOk();
+        $this->actingAs($worker)->get('/admin/qr-tag-scanner')->assertOk();
     }
 
     public function test_inactive_user_cannot_access_panel(): void

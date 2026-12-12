@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\BreedingRecord;
+use App\Models\FarmSetting;
 use App\Models\Item;
 use App\Models\Sale;
 use App\Models\User;
@@ -86,6 +87,11 @@ class FarmReminderService
             ->sendToDatabase($recipients);
 
         Cache::put($cacheKey, true, now()->endOfDay());
+
+        $settings = FarmSetting::current();
+        if ($settings->sms_enabled && $settings->sms_send_on_reminders && filled($settings->phone)) {
+            app(SmsService::class)->sendReminderAlertSms((string) $settings->phone, $summary);
+        }
 
         return $recipients->count();
     }

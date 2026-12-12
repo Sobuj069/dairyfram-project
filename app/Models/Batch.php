@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use App\Models\Concerns\LogsFarmActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Batch extends Model
 {
+    use BelongsToFarm;
     use LogsFarmActivity;
 
     public const STATUS_RUNNING = 'running';

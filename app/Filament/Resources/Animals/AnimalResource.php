@@ -13,6 +13,7 @@ use App\Filament\Resources\Animals\RelationManagers\WeightsRelationManager;
 use App\Models\Animal;
 use App\Models\AnimalType;
 use App\Models\Breed;
+use App\Services\QrCodeService;
 use App\Support\RoleAccess;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -176,6 +177,10 @@ class AnimalResource extends Resource
                     TextEntry::make('latest_weight')
                         ->label(__('Latest Weight'))
                         ->state(fn (Animal $record): string => ($w = $record->latestWeightKg()) !== null ? "{$w} kg" : '-'),
+                    TextEntry::make('qr_tag')
+                        ->label(__('QR Tag'))
+                        ->html()
+                        ->state(fn (Animal $record): string => '<a href="'.e(route('animals.qr-card', $record)).'" target="_blank" title="'.e(__('Print QR Tag')).'"><img src="'.e(app(QrCodeService::class)->animalQrDataUri($record)).'" alt="'.e($record->tag_no).'" style="width:92px;height:92px;border:1px solid #d5e2db;border-radius:8px;padding:4px;background:#fff" /></a>'),
                 ]),
             Section::make(__('Profit & Loss Summary'))
                 ->columns(4)

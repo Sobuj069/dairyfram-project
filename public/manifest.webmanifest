@@ -1,0 +1,25 @@
+{
+    "name": "Dairy Farm Manager",
+    "short_name": "DairyFarm",
+    "description": "Mobile-friendly farm operations portal for daily milk, feed, health, and livestock management.",
+    "start_url": "/admin/worker-quick-entry",
+    "scope": "/admin/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f7f8f7",
+    "theme_color": "#285446",
+    "icons": [
+        {
+            "src": "/images/dairyfarm-logo.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/images/dairyfarm-logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

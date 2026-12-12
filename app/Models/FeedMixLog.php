@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use App\Services\InventoryService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 
 class FeedMixLog extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'feed_formula_id', 'date', 'total_qty', 'total_cost', 'unit_cost', 'notes', 'user_id',
     ];

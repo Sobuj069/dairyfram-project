@@ -49,6 +49,20 @@ class FarmSettingsPage extends Page
 
     public float $default_egg_price = 12.0;
 
+    public bool $sms_enabled = false;
+
+    public string $sms_driver = 'log';
+
+    public ?string $sms_api_url = '';
+
+    public ?string $sms_api_key = '';
+
+    public ?string $sms_sender_id = '';
+
+    public bool $sms_send_on_milk_bill = true;
+
+    public bool $sms_send_on_reminders = false;
+
     public static function canAccess(): bool
     {
         return RoleAccess::allows(RoleAccess::ADMIN_ONLY);
@@ -65,6 +79,13 @@ class FarmSettingsPage extends Page
         $this->currency_symbol = $s->currency_symbol;
         $this->default_milk_price = (float) $s->default_milk_price;
         $this->default_egg_price = (float) $s->default_egg_price;
+        $this->sms_enabled = (bool) $s->sms_enabled;
+        $this->sms_driver = $s->sms_driver ?: 'log';
+        $this->sms_api_url = $s->sms_api_url;
+        $this->sms_api_key = $s->sms_api_key;
+        $this->sms_sender_id = $s->sms_sender_id;
+        $this->sms_send_on_milk_bill = (bool) $s->sms_send_on_milk_bill;
+        $this->sms_send_on_reminders = (bool) $s->sms_send_on_reminders;
     }
 
     public function save(): void
@@ -79,6 +100,13 @@ class FarmSettingsPage extends Page
             'currency_symbol' => $this->currency_symbol,
             'default_milk_price' => $this->default_milk_price,
             'default_egg_price' => $this->default_egg_price,
+            'sms_enabled' => $this->sms_enabled,
+            'sms_driver' => $this->sms_driver,
+            'sms_api_url' => $this->sms_api_url ?: null,
+            'sms_api_key' => $this->sms_api_key ?: null,
+            'sms_sender_id' => $this->sms_sender_id ?: null,
+            'sms_send_on_milk_bill' => $this->sms_send_on_milk_bill,
+            'sms_send_on_reminders' => $this->sms_send_on_reminders,
         ]);
 
         Notification::make()->title(__('Farm settings updated'))->success()->send();

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use App\Models\Concerns\LogsFarmActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Animal extends Model
 {
+    use BelongsToFarm;
     use LogsFarmActivity;
 
     public const STATUS_ACTIVE = 'active';

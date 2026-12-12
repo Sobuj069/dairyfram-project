@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use App\Models\Concerns\LogsFarmActivity;
 use App\Services\LedgerService;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class Sale extends Model
 {
+    use BelongsToFarm;
     use LogsFarmActivity;
 
     protected $fillable = [

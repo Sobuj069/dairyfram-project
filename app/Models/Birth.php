@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Birth extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'breeding_record_id', 'mother_id', 'birth_date', 'calf_tag_no', 'calf_name',
         'calf_gender', 'birth_weight_kg', 'calf_breed_id', 'calf_shed_id',

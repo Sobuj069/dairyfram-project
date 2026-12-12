@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PregnancyCheck extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'breeding_record_id', 'animal_id', 'check_date', 'result', 'checked_by', 'notes',
     ];

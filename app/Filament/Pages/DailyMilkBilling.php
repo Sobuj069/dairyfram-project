@@ -8,6 +8,7 @@ use App\Models\FarmSetting;
 use App\Models\MilkDelivery;
 use App\Models\Sale;
 use App\Services\MonthlyMilkBillingService;
+use App\Services\SmsService;
 use App\Support\RoleAccess;
 use BackedEnum;
 use Filament\Notifications\Notification;
@@ -160,6 +161,26 @@ class DailyMilkBilling extends Page
             ->send();
 
         $this->loadRows();
+    }
+
+    public function sendInvoiceSms(int $saleId): void
+    {
+        $sale = Sale::with('customer')->find($saleId);
+        if (! $sale) {
+            return;
+        }
+
+        $log = app(SmsService::class)->sendMonthlyMilkBillSms($sale);
+        if (! $log) {
+            Notification::make()->title(__('Customer has no phone number'))->warning()->send();
+
+            return;
+        }
+
+        Notification::make()
+            ->title(__('SMS status: :status', ['status' => $log->status]))
+            ->success()
+            ->send();
     }
 
     public function generateAllBills(): void

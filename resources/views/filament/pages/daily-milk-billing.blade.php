@@ -152,6 +152,7 @@
                                     <td class="h-right">৳{{ number_format((float) $sale->paid_amount, 2) }}</td>
                                     <td><span class="h-status muted">[{{ __(ucfirst($sale->payment_status)) }}]</span></td>
                                     <td class="h-right">
+                                        <button type="button" wire:click="sendInvoiceSms({{ $sale->id }})" class="h-btn-primary" style="padding:3px 9px;font-size:12px;margin-right:8px">{{ __('Send SMS') }}</button>
                                         <a href="{{ route('sales.invoice', $sale) }}" target="_blank" style="color:#285446;font-weight:600">{{ __('Download PDF') }}</a>
                                     </td>
                                 </tr>

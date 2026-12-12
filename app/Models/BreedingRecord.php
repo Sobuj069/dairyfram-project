@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use App\Services\CostAllocationService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BreedingRecord extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = [
         'animal_id', 'date', 'method', 'sire_id', 'semen_breed',
         'semen_code', 'technician', 'cost', 'expected_calving_date', 'status', 'notes',

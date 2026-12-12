@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToFarm;
 use Illuminate\Database\Eloquent\Model;
 
 class MilkUsage extends Model
 {
+    use BelongsToFarm;
+
     protected $fillable = ['date', 'usage_type', 'qty', 'notes'];
 
     protected function casts(): array
