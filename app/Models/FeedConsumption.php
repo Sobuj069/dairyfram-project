@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\CostAllocationService;
 use App\Services\InventoryService;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class FeedConsumption extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'date', 'item_id', 'qty', 'unit_cost', 'total_cost',
         'target_type', 'target_id', 'notes', 'user_id',

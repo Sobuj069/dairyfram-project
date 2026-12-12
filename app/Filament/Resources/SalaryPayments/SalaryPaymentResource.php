@@ -77,6 +77,7 @@ class SalaryPaymentResource extends Resource
             TextInput::make('base_salary')->label(__('Base Salary'))->numeric()->prefix('৳')->required(),
             TextInput::make('bonus')->label(__('Bonus'))->numeric()->prefix('৳')->default(0),
             TextInput::make('deduction')->label(__('Deduction'))->numeric()->prefix('৳')->default(0),
+            TextInput::make('advance_deduction')->label(__('Advance Deduction'))->numeric()->prefix('৳')->default(0),
             DatePicker::make('payment_date')->label(__('Payment Date'))->default(now())->required(),
             Select::make('account_id')->label(__('Account'))->relationship('account', 'name')->preload()->required(),
             Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
@@ -91,6 +92,7 @@ class SalaryPaymentResource extends Resource
                 TextColumn::make('employee.name')->label(__('Employee'))->searchable(),
                 TextColumn::make('month')->label(__('Month'))->formatStateUsing(fn (int $state): string => date('M', mktime(0, 0, 0, $state, 1))),
                 TextColumn::make('year')->label(__('Year')),
+                TextColumn::make('advance_deduction')->label(__('Advance Ded.'))->money('BDT')->alignEnd(),
                 TextColumn::make('net_paid')->label(__('Net Paid'))->money('BDT')->alignEnd()->summarize(Sum::make()->money('BDT'))->sortable(),
                 TextColumn::make('account.name')->label(__('Account'))->badge()->color('info'),
             ])

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\CostAllocationService;
 use App\Services\InventoryService;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class Vaccination extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'vaccine_id', 'item_id', 'qty_used', 'target_type', 'target_id',
         'date', 'next_due_date', 'cost', 'administered_by', 'notes',

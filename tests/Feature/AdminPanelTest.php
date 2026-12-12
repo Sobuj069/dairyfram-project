@@ -44,8 +44,9 @@ class AdminPanelTest extends TestCase
             'vaccines', 'vaccinations', 'treatments', 'deaths',
             'heat-records', 'breeding-records', 'pregnancy-checks', 'births',
             'milk-records', 'milk-usages', 'egg-records',
-            'sales', 'payments', 'expenses', 'transactions',
-            'employees', 'attendances', 'salary-payments',
+            'sales', 'payments', 'expenses', 'transactions', 'capital-entries', 'loans',
+            'employees', 'attendances', 'employee-advances', 'salary-payments',
+            'activity-logs',
         ];
 
         foreach ($resourceSlugs as $slug) {
@@ -54,9 +55,13 @@ class AdminPanelTest extends TestCase
 
         $customPages = [
             'quick-milk-entry',
+            'daily-milk-billing',
+            'salary-sheets-page',
             'animal-profit-loss-report',
             'batch-profit-loss-report',
             'financial-summary-report',
+            'detailed-farm-reports',
+            'database-backups-page',
             'farm-settings-page',
         ];
 
@@ -75,7 +80,13 @@ class AdminPanelTest extends TestCase
 
         $this->actingAs($worker)->get('/admin/users')->assertForbidden();
         $this->actingAs($worker)->get('/admin/sales')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/daily-milk-billing')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/salary-sheets-page')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/loans')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/activity-logs')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/database-backups-page')->assertForbidden();
         $this->actingAs($worker)->get('/admin/financial-summary-report')->assertForbidden();
+        $this->actingAs($worker)->get('/admin/detailed-farm-reports')->assertForbidden();
         $this->actingAs($worker)->get('/admin/farm-settings-page')->assertForbidden();
         $this->actingAs($worker)->get('/admin/animals')->assertOk();
         $this->actingAs($worker)->get('/admin/quick-milk-entry')->assertOk();

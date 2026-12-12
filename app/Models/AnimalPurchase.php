@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\CostAllocationService;
 use App\Services\LedgerService;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class AnimalPurchase extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'invoice_no', 'supplier_id', 'purchase_date', 'subtotal',
         'transport_cost', 'other_cost', 'total_amount', 'paid_amount',

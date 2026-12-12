@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\CostAllocationService;
 use App\Services\InventoryService;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class Treatment extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'target_type', 'target_id', 'date', 'disease', 'symptoms',
         'doctor_name', 'doctor_fee', 'medicine_cost', 'total_cost',

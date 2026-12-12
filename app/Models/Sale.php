@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\LedgerService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\DB;
 
 class Sale extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'invoice_no', 'customer_id', 'sale_date', 'sale_category',
         'subtotal', 'discount', 'total_amount', 'paid_amount',

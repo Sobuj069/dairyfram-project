@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Employee extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'name', 'phone', 'designation', 'shed_id', 'join_date',
         'monthly_salary', 'is_active', 'notes',
@@ -35,5 +38,18 @@ class Employee extends Model
     public function salaryPayments(): HasMany
     {
         return $this->hasMany(SalaryPayment::class);
+    }
+
+    public function advances(): HasMany
+    {
+        return $this->hasMany(EmployeeAdvance::class)->orderBy('date');
+    }
+
+    public function openAdvanceBalance(): float
+    {
+        return round((float) $this->advances()
+            ->whereIn('status', [EmployeeAdvance::STATUS_OPEN, EmployeeAdvance::STATUS_PARTIAL])
+            ->selectRaw('COALESCE(SUM(amount - recovered_amount), 0) as balance')
+            ->value('balance'), 2);
     }
 }

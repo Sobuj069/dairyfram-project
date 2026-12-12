@@ -5,11 +5,13 @@ namespace App\Filament\Pages;
 use App\Models\AnimalType;
 use App\Models\Batch;
 use App\Services\ReportService;
+use App\Services\SpreadsheetExportService;
 use App\Support\RoleAccess;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Collection;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;
 
@@ -76,5 +78,20 @@ class BatchProfitLossReport extends Page
             }
             fclose($out);
         }, 'batch-profit-loss.csv');
+    }
+
+    public function exportXlsx(): BinaryFileResponse
+    {
+        $rows = $this->getRows()->map(fn (array $r): array => [
+            $r['batch_no'], $r['name'], $r['type'], $r['status'],
+            $r['initial_qty'], $r['current_qty'], $r['mortality_rate'], $r['fcr'] ?? '-',
+            $r['total_cost'], $r['eggs'], $r['egg_income'], $r['sale_income'], $r['net_profit'],
+        ])->all();
+
+        return app(SpreadsheetExportService::class)->downloadXlsx('batch-profit-loss.xlsx', [[
+            'name' => 'Batch P&L',
+            'headings' => ['Batch No', 'Name', 'Type', 'Status', 'Initial', 'Alive', 'Mortality %', 'FCR', 'Total Cost', 'Good Eggs', 'Egg Income', 'Sales Income', 'Net Profit'],
+            'rows' => $rows,
+        ]]);
     }
 }

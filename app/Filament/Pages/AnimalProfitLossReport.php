@@ -5,11 +5,13 @@ namespace App\Filament\Pages;
 use App\Models\Animal;
 use App\Models\AnimalType;
 use App\Services\ReportService;
+use App\Services\SpreadsheetExportService;
 use App\Support\RoleAccess;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Collection;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;
 
@@ -79,5 +81,20 @@ class AnimalProfitLossReport extends Page
             }
             fclose($out);
         }, 'animal-profit-loss.csv');
+    }
+
+    public function exportXlsx(): BinaryFileResponse
+    {
+        $rows = $this->getRows()->map(fn (array $r): array => [
+            $r['tag_no'], $r['name'], $r['type'], $r['status'],
+            $r['purchase'], $r['feed'], $r['health'], $r['breeding'], $r['overhead'],
+            $r['total_cost'], $r['milk_litres'], $r['milk_income'], $r['sale_income'], $r['net_profit'],
+        ])->all();
+
+        return app(SpreadsheetExportService::class)->downloadXlsx('animal-profit-loss.xlsx', [[
+            'name' => 'Animal P&L',
+            'headings' => ['Tag No', 'Name', 'Type', 'Status', 'Purchase', 'Feed', 'Health', 'Breeding', 'Overhead', 'Total Cost', 'Milk (L)', 'Milk Income', 'Sale Income', 'Net Profit'],
+            'rows' => $rows,
+        ]]);
     }
 }

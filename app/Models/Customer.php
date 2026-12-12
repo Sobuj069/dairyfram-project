@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Customer extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'name', 'phone', 'email', 'address', 'type',
         'opening_balance', 'note', 'is_active',
@@ -30,6 +33,11 @@ class Customer extends Model
     public function sales(): HasMany
     {
         return $this->hasMany(Sale::class);
+    }
+
+    public function milkDeliveries(): HasMany
+    {
+        return $this->hasMany(MilkDelivery::class);
     }
 
     public function currentReceivable(): float

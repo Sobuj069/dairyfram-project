@@ -41,6 +41,7 @@ class AdminPanelProvider extends PanelProvider
             ->defaultThemeMode(ThemeMode::Light)
             ->darkMode(true)
             ->themeSwitcher(true)
+            ->databaseNotifications()
             ->colors([
                 'primary' => [
                     50 => '#f1f6f3',

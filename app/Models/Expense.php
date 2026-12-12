@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\CostAllocationService;
 use App\Services\LedgerService;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\DB;
 
 class Expense extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'expense_category_id', 'date', 'title', 'amount', 'account_id',
         'allocation_type', 'allocation_id', 'notes', 'user_id',

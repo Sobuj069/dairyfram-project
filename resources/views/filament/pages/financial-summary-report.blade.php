@@ -14,7 +14,10 @@
                     <input type="date" wire:model.live="to" class="h-input" />
                 </div>
             </div>
-            <button type="button" wire:click="exportPdf" class="h-btn-primary">{{ __('Download PDF') }}</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" wire:click="exportXlsx" class="h-btn-primary" style="background:#5b8a7a">{{ __('Export Excel') }}</button>
+                <button type="button" wire:click="exportPdf" class="h-btn-primary">{{ __('Download PDF') }}</button>
+            </div>
         </div>
 
         <div class="h-kpi-grid">

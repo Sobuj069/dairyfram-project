@@ -24,7 +24,10 @@
                     </select>
                 </div>
             </div>
-            <button type="button" wire:click="exportCsv" class="h-btn-primary">{{ __('Export CSV') }}</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" wire:click="exportCsv" class="h-btn-primary" style="background:#5b8a7a">{{ __('Export CSV') }}</button>
+                <button type="button" wire:click="exportXlsx" class="h-btn-primary">{{ __('Export Excel') }}</button>
+            </div>
         </div>
 
         <div class="h-card" style="overflow:hidden">

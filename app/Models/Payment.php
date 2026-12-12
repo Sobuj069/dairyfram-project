@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsFarmActivity;
 use App\Services\LedgerService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\DB;
 
 class Payment extends Model
 {
+    use LogsFarmActivity;
+
     protected $fillable = [
         'payment_no', 'party_type', 'party_id', 'reference_type', 'reference_id',
         'account_id', 'date', 'direction', 'amount', 'notes', 'user_id',

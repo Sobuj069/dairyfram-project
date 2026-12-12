@@ -8,12 +8,16 @@ use App\Models\AnimalType;
 use App\Models\Batch;
 use App\Models\CostEntry;
 use App\Models\Customer;
+use App\Models\Death;
 use App\Models\EggRecord;
+use App\Models\FeedConsumption;
 use App\Models\MilkRecord;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use App\Models\Supplier;
 use App\Models\Transaction;
+use App\Models\Treatment;
+use App\Models\Vaccination;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -243,6 +247,208 @@ class ReportService
             'totalReceivable' => $totalReceivable,
             'totalPayable' => $totalPayable,
             'typeBreakdown' => $typeBreakdown,
+        ];
+    }
+
+    /**
+     * Rank milking animals by milk yield within a date range.
+     *
+     * @return Collection<int, array<string, mixed>>
+     */
+    public function milkYieldRanking(string $from, string $to): Collection
+    {
+        $rows = MilkRecord::query()
+            ->whereDate('date', '>=', $from)
+            ->whereDate('date', '<=', $to)
+            ->selectRaw('animal_id, COUNT(DISTINCT date) as days_count, SUM(morning_qty) as morning_qty, SUM(evening_qty) as evening_qty, SUM(total_qty) as total_qty, AVG(fat_percent) as avg_fat, SUM(total_qty * estimated_rate) as revenue')
+            ->groupBy('animal_id')
+            ->orderByDesc('total_qty')
+            ->get();
+
+        if ($rows->isEmpty()) {
+            return collect();
+        }
+
+        $animals = Animal::query()
+            ->with('animalType')
+            ->whereIn('id', $rows->pluck('animal_id'))
+            ->get()
+            ->keyBy('id');
+
+        return $rows->map(function ($row) use ($animals): array {
+            $animal = $animals->get($row->animal_id);
+            $days = max(1, (int) $row->days_count);
+            $total = round((float) $row->total_qty, 2);
+
+            return [
+                'tag_no' => $animal?->tag_no ?? '-',
+                'name' => $animal?->name ?? '-',
+                'type' => $animal?->animalType?->name ?? '-',
+                'status' => $animal?->status ?? '-',
+                'days' => (int) $row->days_count,
+                'morning_qty' => round((float) $row->morning_qty, 2),
+                'evening_qty' => round((float) $row->evening_qty, 2),
+                'total_qty' => $total,
+                'avg_daily' => round($total / $days, 2),
+                'avg_fat' => $row->avg_fat !== null ? round((float) $row->avg_fat, 2) : null,
+                'revenue' => round((float) $row->revenue, 2),
+            ];
+        })->values();
+    }
+
+    /**
+     * Summarize egg production and laying rate per poultry/duck batch in a date range.
+     *
+     * @return Collection<int, array<string, mixed>>
+     */
+    public function eggLayingReport(string $from, string $to): Collection
+    {
+        $rows = EggRecord::query()
+            ->whereDate('date', '>=', $from)
+            ->whereDate('date', '<=', $to)
+            ->selectRaw('batch_id, COUNT(DISTINCT date) as days_count, SUM(good_qty) as good_qty, SUM(broken_qty) as broken_qty, SUM(total_qty) as total_qty, SUM(good_qty * estimated_rate) as revenue')
+            ->groupBy('batch_id')
+            ->orderByDesc('good_qty')
+            ->get();
+
+        if ($rows->isEmpty()) {
+            return collect();
+        }
+
+        $batches = Batch::query()
+            ->with('animalType')
+            ->whereIn('id', $rows->pluck('batch_id'))
+            ->get()
+            ->keyBy('id');
+
+        return $rows->map(function ($row) use ($batches): array {
+            $batch = $batches->get($row->batch_id);
+            $days = max(1, (int) $row->days_count);
+            $birds = max(0, (int) ($batch?->current_qty ?: $batch?->initial_qty ?: 0));
+            $totalEggs = (int) $row->total_qty;
+            $layingPercent = $birds > 0
+                ? round(($totalEggs / ($birds * $days)) * 100, 1)
+                : 0.0;
+
+            return [
+                'batch_no' => $batch?->batch_no ?? '-',
+                'name' => $batch?->name ?? '-',
+                'type' => $batch?->animalType?->name ?? '-',
+                'birds' => $birds,
+                'days' => (int) $row->days_count,
+                'good_qty' => (int) $row->good_qty,
+                'broken_qty' => (int) $row->broken_qty,
+                'total_qty' => $totalEggs,
+                'laying_percent' => $layingPercent,
+                'revenue' => round((float) $row->revenue, 2),
+            ];
+        })->values();
+    }
+
+    /**
+     * Calculate weight gain and Average Daily Gain (ADG) across animals with weight logs.
+     *
+     * @return Collection<int, array<string, mixed>>
+     */
+    public function weightGrowthReport(): Collection
+    {
+        $animals = Animal::query()
+            ->with(['animalType', 'weights' => fn ($q) => $q->orderBy('date')->orderBy('id')])
+            ->whereHas('weights')
+            ->orderBy('tag_no')
+            ->get();
+
+        return $animals->map(function (Animal $animal): array {
+            $weights = $animal->weights;
+            $first = $weights->first();
+            $latest = $weights->last();
+
+            $startWeight = $animal->initial_weight_kg !== null && $animal->birth_date
+                ? (float) $animal->initial_weight_kg
+                : (float) $first->weight_kg;
+            $startDate = $animal->initial_weight_kg !== null && $animal->birth_date
+                ? $animal->birth_date
+                : $first->date;
+
+            $latestWeight = (float) $latest->weight_kg;
+            $gain = round($latestWeight - $startWeight, 2);
+            $days = max(1, (int) $startDate->diffInDays($latest->date));
+            $adg = $latest->date->gt($startDate) ? round($gain / $days, 3) : 0.0;
+
+            return [
+                'tag_no' => $animal->tag_no,
+                'name' => $animal->name ?? '-',
+                'type' => $animal->animalType?->name ?? '-',
+                'status' => $animal->status,
+                'start_weight' => round($startWeight, 2),
+                'latest_weight' => round($latestWeight, 2),
+                'total_gain' => $gain,
+                'days' => $latest->date->gt($startDate) ? $days : 0,
+                'adg_kg' => $adg,
+            ];
+        })->values();
+    }
+
+    /**
+     * Detailed feed, health, cost, and mortality breakdown for a date range.
+     *
+     * @return array<string, mixed>
+     */
+    public function costAndMortalityReport(string $from, string $to): array
+    {
+        $costsByType = CostEntry::query()
+            ->whereDate('date', '>=', $from)
+            ->whereDate('date', '<=', $to)
+            ->selectRaw('cost_type, COUNT(*) as entries, SUM(amount) as total')
+            ->groupBy('cost_type')
+            ->orderByDesc('total')
+            ->get();
+
+        $feedByItem = FeedConsumption::query()
+            ->with('item.unit')
+            ->whereDate('date', '>=', $from)
+            ->whereDate('date', '<=', $to)
+            ->get()
+            ->groupBy('item_id')
+            ->map(function (Collection $rows): array {
+                $item = $rows->first()?->item;
+
+                return [
+                    'item' => $item?->name ?? '-',
+                    'unit' => $item?->unit?->short_name ?? 'kg',
+                    'qty' => round((float) $rows->sum('qty'), 2),
+                    'total_cost' => round((float) $rows->sum('total_cost'), 2),
+                ];
+            })
+            ->sortByDesc('total_cost')
+            ->values();
+
+        $treatmentsTotal = round((float) Treatment::whereDate('date', '>=', $from)->whereDate('date', '<=', $to)->sum('total_cost'), 2);
+        $vaccinationsTotal = round((float) Vaccination::whereDate('date', '>=', $from)->whereDate('date', '<=', $to)->sum('cost'), 2);
+
+        $deaths = Death::query()
+            ->with('target')
+            ->whereDate('date', '>=', $from)
+            ->whereDate('date', '<=', $to)
+            ->orderByDesc('date')
+            ->get()
+            ->map(fn (Death $d): array => [
+                'date' => $d->date->toDateString(),
+                'target_type' => class_basename((string) $d->target_type),
+                'target' => $d->target?->display_name ?? '-',
+                'qty' => (int) $d->qty,
+                'cause' => $d->cause ?? '-',
+            ]);
+
+        return [
+            'from' => $from,
+            'to' => $to,
+            'costsByType' => $costsByType,
+            'feedByItem' => $feedByItem,
+            'treatmentsTotal' => $treatmentsTotal,
+            'vaccinationsTotal' => $vaccinationsTotal,
+            'deaths' => $deaths,
+            'totalMortalityQty' => (int) $deaths->sum('qty'),
         ];
     }
 }
