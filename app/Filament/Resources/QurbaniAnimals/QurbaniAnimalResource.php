@@ -2,10 +2,10 @@
 
 namespace App\Filament\Resources\QurbaniAnimals;
 
+use App\Filament\Resources\Customers\Schemas\CustomerForm;
 use App\Filament\Resources\QurbaniAnimals\Pages\ManageQurbaniAnimals;
 use App\Models\Account;
 use App\Models\Animal;
-use App\Models\Customer;
 use App\Models\QurbaniAnimal;
 use App\Services\QurbaniService;
 use App\Support\RoleAccess;
@@ -153,11 +153,7 @@ class QurbaniAnimalResource extends Resource
                     ->color('warning')
                     ->visible(fn (QurbaniAnimal $record): bool => in_array($record->status, [QurbaniAnimal::STATUS_AVAILABLE, QurbaniAnimal::STATUS_CANCELLED], true))
                     ->form(fn (QurbaniAnimal $record): array => [
-                        Select::make('customer_id')
-                            ->label(__('Buyer'))
-                            ->options(fn () => Customer::where('is_active', true)->orderBy('name')->pluck('name', 'id'))
-                            ->searchable()
-                            ->required(),
+                        CustomerForm::makeSelect('Buyer', 'other', useRelationship: false)->required(),
                         TextInput::make('agreed_price')
                             ->label(__('Agreed Price'))
                             ->numeric()

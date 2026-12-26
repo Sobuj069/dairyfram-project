@@ -2,13 +2,15 @@
 
 namespace App\Filament\Resources\Purchases;
 
+use App\Filament\Resources\Items\ItemResource;
 use App\Filament\Resources\Purchases\Pages\CreatePurchase;
 use App\Filament\Resources\Purchases\Pages\EditPurchase;
 use App\Filament\Resources\Purchases\Pages\ListPurchases;
-use App\Models\Item;
+use App\Filament\Resources\Suppliers\Schemas\SupplierForm;
 use App\Models\Purchase;
 use App\Support\RoleAccess;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
@@ -23,6 +25,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class PurchaseResource extends Resource
@@ -68,7 +71,7 @@ class PurchaseResource extends Resource
                 ->columnSpanFull()
                 ->schema([
                     TextInput::make('invoice_no')->label(__('Invoice No.'))->placeholder(__('Auto generated if empty'))->unique(ignoreRecord: true),
-                    Select::make('supplier_id')->label(__('Supplier'))->relationship('supplier', 'name')->searchable()->preload(),
+                    SupplierForm::makeSelect('Supplier', 'feed', 'Add Supplier'),
                     DatePicker::make('purchase_date')->label(__('Date'))->default(now())->required(),
                     TextInput::make('other_cost')->label(__('Transport / Other Cost'))->numeric()->prefix('৳')->default(0),
                     TextInput::make('paid_amount')->label(__('Paid Amount'))->numeric()->prefix('৳')->default(0),
@@ -81,12 +84,24 @@ class PurchaseResource extends Resource
                     Repeater::make('items')
                         ->label(__('Items'))
                         ->relationship()
-                        ->columns(4)
+                        ->columns(5)
                         ->schema([
                             Select::make('item_id')
                                 ->label(__('Item'))
-                                ->options(fn () => Item::query()->where('is_active', true)->pluck('name', 'id'))
+                                ->relationship(
+                                    'item',
+                                    'name',
+                                    fn (Builder $query): Builder => $query->where('is_active', true)->orderBy('name'),
+                                )
                                 ->searchable()
+                                ->preload()
+                                ->columnSpan(2)
+                                ->noOptionsMessage(__('No item yet — click + on the right to add one'))
+                                ->createOptionForm(fn (): array => ItemResource::quickFields())
+                                ->createOptionModalHeading(__('Add Item'))
+                                ->createOptionAction(fn (Action $action): Action => $action
+                                    ->tooltip(__('Add Item'))
+                                    ->color('primary'))
                                 ->required(),
                             TextInput::make('qty')->label(__('Qty'))->numeric()->minValue(0.001)->required(),
                             TextInput::make('unit_price')->label(__('Unit Price'))->numeric()->prefix('৳')->required(),

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Sales;
 
+use App\Filament\Resources\Customers\Schemas\CustomerForm;
 use App\Filament\Resources\Sales\Pages\CreateSale;
 use App\Filament\Resources\Sales\Pages\EditSale;
 use App\Filament\Resources\Sales\Pages\ListSales;
@@ -73,7 +74,7 @@ class SaleResource extends Resource
                 ->columnSpanFull()
                 ->schema([
                     TextInput::make('invoice_no')->label(__('Invoice No.'))->placeholder(__('Auto generated if empty'))->unique(ignoreRecord: true),
-                    Select::make('customer_id')->label(__('Customer'))->relationship('customer', 'name')->searchable()->preload()->placeholder(__('Walk-in Customer')),
+                    CustomerForm::makeSelect()->placeholder(__('Walk-in Customer')),
                     DatePicker::make('sale_date')->label(__('Date'))->default(now())->required(),
                     Select::make('sale_category')->label(__('Category'))->options(Sale::categories())->default('milk')->required(),
                     TextInput::make('discount')->label(__('Discount'))->numeric()->prefix('৳')->default(0),

@@ -6,6 +6,7 @@ use App\Filament\Resources\Items\Pages\CreateItem;
 use App\Filament\Resources\Items\Pages\EditItem;
 use App\Filament\Resources\Items\Pages\ListItems;
 use App\Models\Item;
+use App\Models\Unit;
 use App\Support\RoleAccess;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -16,6 +17,8 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -67,18 +70,47 @@ class ItemResource extends Resource
                 ->columns(3)
                 ->columnSpanFull()
                 ->schema([
-                    TextInput::make('name')->label(__('Name'))->required()->maxLength(255),
-                    TextInput::make('sku')->label(__('SKU'))->unique(ignoreRecord: true)->maxLength(80),
-                    Select::make('type')->label(__('Type'))->options(Item::types())->default(Item::TYPE_FEED)->required(),
-                    Select::make('unit_id')->label(__('Unit'))->relationship('unit', 'name')->preload()->required(),
+                    ...self::baseFields(),
                     TextInput::make('current_stock')->label(__('Current Stock'))->numeric()->default(0)->helperText(__('Updates automatically on purchase and usage')),
                     TextInput::make('avg_cost')->label(__('Avg Cost / Unit'))->numeric()->prefix('৳')->default(0),
-                    TextInput::make('reorder_level')->label(__('Low Stock Alert Level'))->numeric()->default(0),
                     DatePicker::make('expiry_date')->label(__('Expiry Date')),
                     Toggle::make('is_active')->label(__('Active'))->default(true)->inline(false),
                     Textarea::make('notes')->label(__('Notes'))->columnSpanFull(),
                 ]),
         ]);
+    }
+
+    /**
+     * Compact schema used inside inline "+ Add Item" modals.
+     *
+     * @return array<int, Component>
+     */
+    public static function quickFields(): array
+    {
+        return [
+            Grid::make(2)->schema(self::baseFields()),
+        ];
+    }
+
+    /**
+     * Shared core item fields for full and inline forms.
+     *
+     * @return array<int, Component>
+     */
+    private static function baseFields(): array
+    {
+        return [
+            TextInput::make('name')->label(__('Name'))->required()->maxLength(255),
+            TextInput::make('sku')->label(__('SKU'))->unique(ignoreRecord: true)->maxLength(80),
+            Select::make('type')->label(__('Type'))->options(Item::types())->default(Item::TYPE_FEED)->required(),
+            Select::make('unit_id')
+                ->label(__('Unit'))
+                ->options(fn () => Unit::orderBy('name')->pluck('name', 'id'))
+                ->searchable()
+                ->preload()
+                ->required(),
+            TextInput::make('reorder_level')->label(__('Low Stock Alert Level'))->numeric()->default(0),
+        ];
     }
 
     public static function table(Table $table): Table

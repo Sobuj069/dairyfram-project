@@ -709,5 +709,14 @@
   "Switch": "পরিবর্তন",
   "Teeth / Age": "দাঁত / বয়স",
   "Sign out": "লগ আউট",
-  "Toggle theme": "থিম পরিবর্তন"
+  "Toggle theme": "থিম পরিবর্তন",
+  "Supplier / Market": "সরবরাহকারী / হাট-বাজার",
+  "Add Supplier / Market": "নতুন সরবরাহকারী / হাট-বাজার যোগ করুন",
+  "Add Supplier": "নতুন সরবরাহকারী যোগ করুন",
+  "Add Customer": "নতুন ক্রেতা যোগ করুন",
+  "Add Item": "নতুন পণ্য যোগ করুন",
+  "Market": "হাট / বাজার",
+  "No supplier yet — click + on the right to add one": "এখনো কোনো সরবরাহকারী নেই — যোগ করতে ডানপাশের + বাটনে ক্লিক করুন",
+  "No customer yet — click + on the right to add one": "এখনো কোনো ক্রেতা নেই — যোগ করতে ডানপাশের + বাটনে ক্লিক করুন",
+  "No item yet — click + on the right to add one": "এখনো কোনো পণ্য নেই — যোগ করতে ডানপাশের + বাটনে ক্লিক করুন"
 }

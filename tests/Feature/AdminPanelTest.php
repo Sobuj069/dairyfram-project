@@ -2,12 +2,20 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\AnimalPurchases\Pages\CreateAnimalPurchase;
+use App\Filament\Resources\Purchases\Pages\CreatePurchase;
+use App\Filament\Resources\Sales\Pages\CreateSale;
 use App\Models\Breed;
 use App\Models\Customer;
+use App\Models\Item;
 use App\Models\Shed;
+use App\Models\Supplier;
+use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class AdminPanelTest extends TestCase
@@ -164,5 +172,76 @@ class AdminPanelTest extends TestCase
 
         $controlsSegment = substr($html, $controlsPos, $userMenuPos - $controlsPos);
         $this->assertStringNotContainsString('close()', $controlsSegment);
+    }
+
+    public function test_inline_create_option_works_on_purchases_and_sales_and_bangla_labels_render(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->get('/admin/locale/bn')->assertRedirect();
+        $bnPurchaseCreate = $this->get('/admin/animal-purchases/create')->assertOk();
+        $bnPurchaseCreate->assertSee('সরবরাহকারী / হাট-বাজার');
+        $bnPurchaseCreate->assertSee('এখনো কোনো সরবরাহকারী নেই');
+        $this->get('/admin/locale/en')->assertRedirect();
+
+        Livewire::test(CreateAnimalPurchase::class)
+            ->callAction(
+                TestAction::make('createOption')->schemaComponent('supplier_id'),
+                data: [
+                    'name' => 'Gabtoli Cattle Market',
+                    'company' => 'Gabtoli Haat',
+                    'phone' => '01712345678',
+                    'type' => 'animal',
+                    'address' => 'Gabtoli, Dhaka',
+                ],
+            )
+            ->assertHasNoActionErrors()
+            ->assertSchemaStateSet(function (array $state): void {
+                $supplier = Supplier::where('name', 'Gabtoli Cattle Market')->firstOrFail();
+                $this->assertSame($supplier->id, (int) $state['supplier_id']);
+                $this->assertTrue($supplier->is_active);
+            });
+
+        $purchaseTest = Livewire::test(CreatePurchase::class)
+            ->callAction(
+                TestAction::make('createOption')->schemaComponent('supplier_id'),
+                data: [
+                    'name' => 'Kazi Feed Traders',
+                    'type' => 'feed',
+                ],
+            )
+            ->assertHasNoActionErrors();
+
+        $firstItemKey = (string) array_key_first($purchaseTest->get('data.items'));
+
+        $purchaseTest
+            ->callAction(
+                TestAction::make('createOption')->schemaComponent("items.{$firstItemKey}.item_id"),
+                data: [
+                    'name' => 'Wheat Bran',
+                    'type' => Item::TYPE_FEED,
+                    'unit_id' => Unit::firstOrFail()->id,
+                    'reorder_level' => 25,
+                ],
+            )
+            ->assertHasNoActionErrors();
+
+        $this->assertDatabaseHas('suppliers', ['name' => 'Kazi Feed Traders', 'type' => 'feed']);
+        $this->assertDatabaseHas('items', ['name' => 'Wheat Bran', 'type' => Item::TYPE_FEED]);
+
+        Livewire::test(CreateSale::class)
+            ->callAction(
+                TestAction::make('createOption')->schemaComponent('customer_id'),
+                data: [
+                    'name' => 'Karim Dairy Depot',
+                    'phone' => '01811112222',
+                    'type' => 'wholesale',
+                ],
+            )
+            ->assertHasNoActionErrors()
+            ->assertSchemaStateSet(function (array $state): void {
+                $customer = Customer::where('name', 'Karim Dairy Depot')->firstOrFail();
+                $this->assertSame($customer->id, (int) $state['customer_id']);
+            });
     }
 }

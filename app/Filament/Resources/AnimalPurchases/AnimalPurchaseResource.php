@@ -5,6 +5,7 @@ namespace App\Filament\Resources\AnimalPurchases;
 use App\Filament\Resources\AnimalPurchases\Pages\CreateAnimalPurchase;
 use App\Filament\Resources\AnimalPurchases\Pages\EditAnimalPurchase;
 use App\Filament\Resources\AnimalPurchases\Pages\ListAnimalPurchases;
+use App\Filament\Resources\Suppliers\Schemas\SupplierForm;
 use App\Models\Animal;
 use App\Models\AnimalPurchase;
 use App\Models\AnimalType;
@@ -77,11 +78,7 @@ class AnimalPurchaseResource extends Resource
                         ->label(__('Invoice No.'))
                         ->placeholder(__('Auto generated if empty'))
                         ->unique(ignoreRecord: true),
-                    Select::make('supplier_id')
-                        ->label(__('Supplier / Market'))
-                        ->relationship('supplier', 'name')
-                        ->searchable()
-                        ->preload(),
+                    SupplierForm::makeSelect('Supplier / Market', 'animal', 'Add Supplier / Market'),
                     DatePicker::make('purchase_date')->label(__('Purchase Date'))->default(now())->required(),
                     TextInput::make('transport_cost')->label(__('Transport Cost'))->numeric()->prefix('৳')->default(0),
                     TextInput::make('other_cost')->label(__('Market Fee / Other Cost'))->numeric()->prefix('৳')->default(0),

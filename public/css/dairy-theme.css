@@ -1805,6 +1805,33 @@ html:not(.dark) .fi-ta-row:hover td {
     color: #9ca3af;
 }
 
+/* Highlight inline "+ Add" buttons inside relational Select inputs */
+.fi-fo-select .fi-input-wrp-actions .fi-icon-btn {
+    border-radius: 7px !important;
+    background: var(--h-pine-50) !important;
+    border: 1px solid var(--h-pine-200) !important;
+    color: var(--h-pine-800) !important;
+    margin-inline-end: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.fi-fo-select .fi-input-wrp-actions .fi-icon-btn:hover {
+    background: var(--h-pine-800) !important;
+    border-color: var(--h-pine-800) !important;
+    color: #ffffff !important;
+}
+
+.dark .fi-fo-select .fi-input-wrp-actions .fi-icon-btn {
+    background: rgba(91, 138, 122, 0.22) !important;
+    border-color: rgba(159, 188, 177, 0.35) !important;
+    color: #d1fae5 !important;
+}
+
+.dark .fi-fo-select .fi-input-wrp-actions .fi-icon-btn:hover {
+    background: var(--h-pine-700) !important;
+    color: #ffffff !important;
+}
+
 @media (max-width: 1024px) {
     .h-auth-grid {
         grid-template-columns: 1fr;
